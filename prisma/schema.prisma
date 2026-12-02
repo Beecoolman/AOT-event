@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Participant {
+  id          String   @id @map("_id")
+  email       String   @unique
+  firstName   String
+  lastName    String
+  mobile      String   @unique
+  country     String
+  language    String
+  consentedAt DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  claims      Claim[]
+  coupons     LuckyDrawCoupon[]
+  issuances   InstantRewardIssuance[]
+}
+
+model Claim {
+  id                 String      @id @map("_id")
+  participantId      String
+  participant        Participant @relation(fields: [participantId], references: [id])
+  merchant           String
+  receiptNo          String
+  purchaseDate       String
+  amountSatang       Int
+  receiptContentType String?
+  receiptObjectKey   String?
+  status             String
+  rightsAwarded      Int         @default(0)
+  rejectionReason    String?
+  reviewedAt         DateTime?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+  coupon             LuckyDrawCoupon?
+  issuances          InstantRewardIssuance[]
+
+  @@unique([merchant, receiptNo, purchaseDate])
+  @@index([participantId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([merchant])
+}
+
+model AdminUser {
+  id           String   @id @map("_id")
+  email        String   @unique
+  passwordHash String
+  role         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model AuditLog {
+  id               String   @id @map("_id")
+  actorAdminUserId String
+  action           String
+  subjectType      String
+  subjectId        String
+  reason           String?
+  createdAt        DateTime @default(now())
+
+  @@index([actorAdminUserId])
+  @@index([subjectType, subjectId])
+  @@index([createdAt])
+}
+
+model LuckyDrawCoupon {
+  id            String      @id @map("_id")
+  claimId       String      @unique
+  claim         Claim       @relation(fields: [claimId], references: [id])
+  participantId String
+  participant   Participant @relation(fields: [participantId], references: [id])
+  qrReference   String      @unique
+  status        String
+  issuedAt      DateTime
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([participantId])
+  @@index([status])
+}
+
+model InstantRewardSku {
+  id                    String                  @id @map("_id")
+  code                  String                  @unique
+  nameTh                String
+  nameEn                String?
+  totalStock            Int
+  remainingStock        Int
+  winProbabilityPercent Int
+  active                Boolean                 @default(true)
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+  issuances             InstantRewardIssuance[]
+}
+
+model InstantRewardIssuance {
+  id            String           @id @map("_id")
+  claimId       String
+  claim         Claim            @relation(fields: [claimId], references: [id])
+  participantId String
+  participant   Participant      @relation(fields: [participantId], references: [id])
+  skuId         String
+  sku           InstantRewardSku @relation(fields: [skuId], references: [id])
+  status        String
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([participantId])
+  @@index([claimId])
+  @@index([skuId])
+  @@index([status])
+}
+
+model CampaignConfig {
+  id                              String   @id @map("_id")
+  rightsPerVerifiedClaim          Int      @default(1)
+  maxInstantRewardsPerParticipant Int      @default(1)
+  noWinProbabilityPercent         Int      @default(100)
+  updatedAt                       DateTime @updatedAt
+}

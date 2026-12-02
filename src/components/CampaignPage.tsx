@@ -1,0 +1,301 @@
+"use client";
+
+import { FormEvent, useEffect, useState } from "react";
+import { CALLING_CODES } from "@/domain/calling-codes";
+import { campaignCopy, type Language } from "@/i18n/campaign";
+import { CampaignRules } from "./CampaignRules";
+import { prepareReceipt } from "@/lib/prepare-receipt";
+
+type RegistrationResult = { participantId: string; message: string };
+type ClaimResult = { claimId: string; status: string; message: string };
+type StatusResult = {
+  participantId: string;
+  claimCount: number;
+  verifiedCount: number;
+  pendingCount: number;
+  rejectedCount?: number;
+  rightsAwarded?: number;
+  coupons?: Array<{ id: string; status: string; qrReference: string; claimId: string }>;
+  instantRewards?: Array<{
+    id: string;
+    skuCode: string;
+    skuNameTh: string;
+    status: string;
+    claimId: string;
+  }>;
+};
+
+export function CampaignPage() {
+  const [language, setLanguage] = useState<Language>("th");
+  const [registration, setRegistration] = useState<RegistrationResult | null>(null);
+  const [claim, setClaim] = useState<ClaimResult | null>(null);
+  const [status, setStatus] = useState<StatusResult | null>(null);
+  const [busy, setBusy] = useState<"register" | "claim" | "status" | null>(null);
+  const [error, setError] = useState("");
+  const t = campaignCopy[language];
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
+  async function submitRegistration(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy("register");
+    setError("");
+    const body = Object.fromEntries(new FormData(event.currentTarget));
+    try {
+      const response = await fetch("/api/register", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...body, language }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Registration failed");
+      setRegistration(data);
+      window.setTimeout(() => document.getElementById("claim")?.scrollIntoView({ behavior: "smooth" }), 150);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Please try again");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function onSubmitClaim(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy("claim");
+    setError("");
+    const formData = new FormData(event.currentTarget);
+    if (registration?.participantId && !formData.get("participantId")) {
+      formData.set("participantId", registration.participantId);
+    }
+    try {
+      const receipt = formData.get("receipt");
+      if (receipt instanceof File) formData.set("receipt", await prepareReceipt(receipt));
+      const response = await fetch("/api/claim", { method: "POST", body: formData });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Submission failed");
+      setClaim(data);
+      event.currentTarget.reset();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Please try again");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function checkStatus(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy("status");
+    setError("");
+    const id = String(new FormData(event.currentTarget).get("participantId") || "");
+    try {
+      const response = await fetch(`/api/status?id=${encodeURIComponent(id)}`);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Participant not found");
+      setStatus(data);
+    } catch (reason) {
+      setStatus(null);
+      setError(reason instanceof Error ? reason.message : "Please try again");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  return (
+    <main>
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="THE WONDER IN MOTION home">
+          <img className="header-aot-logo" src="/aot-suvarnabhumi-logo-v2.png" alt="AOT Suvarnabhumi Airport" />
+          <span className="brand-divider" aria-hidden="true" />
+          <img className="header-campaign-logo" src="/campaign-header-footer-logo-m1.png" alt="20th Anniversary AOT Suvarnabhumi Airport" />
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#how">{t.navHow}</a>
+          <a href="#prize">{t.navPrize}</a>
+          <a href="#status">{t.navStatus}</a>
+          <a href="#rules">{t.navRules}</a>
+        </nav>
+        <div className="header-actions">
+          <a className="header-rules-link" href="#rules">{language === "th" ? "กติกา" : "Rules"}</a>
+          <button className="language" type="button" onClick={() => setLanguage(language === "th" ? "en" : "th")} aria-label="Switch language">
+            {language === "th" ? "EN" : "ไทย"}
+          </button>
+          <a className="button button-small" href="#register">{t.register}</a>
+        </div>
+      </header>
+
+      <section className="hero" id="top">
+        <img className="hero-image" src="/artboard-14project-m1.jpg" alt="ภาพแคมเปญ THE WONDER IN MOTION พร้อม Mercedes-Benz CLA 250+ Electric ณ ท่าอากาศยานสุวรรณภูมิ" />
+        <div className="hero-shade" />
+        <div className="hero-content">
+          <p className="eyebrow">{t.eyebrow}</p>
+          <h1 className="sr-only">{t.titleA} {t.titleB} — {t.tagline}</h1>
+          <img className="campaign-logo" src="/campaign-hero-logo-m1.png" alt="20th Anniversary — THE WONDER IN MOTION — มหัศจรรย์แห่งการเดินทาง — SHOP. SMILE. FIND MORE. ช้อปสนุก สุขคูณสอง" />
+          <p className="hero-intro">{t.intro}</p>
+          <div className="event-chip">
+            <strong>{t.date}</strong>
+            <span>{t.airport}</span>
+          </div>
+          <div className="hero-actions">
+            <a className="button button-coral" href="#register">{t.start}</a>
+            <a className="button button-ghost" href="#how">{t.learn}</a>
+            <a className="button button-ghost" href="#rules">{t.navRules}</a>
+          </div>
+        </div>
+        <div className="prize-band" id="prize">
+          <div className="prize-accent" aria-hidden="true" />
+          <div><span>{t.prizeLabel}</span><strong>{t.prize}</strong></div>
+          <span className="electric">100% ELECTRIC</span>
+        </div>
+      </section>
+
+      <section className="section how" id="how">
+        <div className="section-heading">
+          <p className="section-kicker">SHOP · SMILE · FIND MORE</p>
+          <h2>{t.howTitle}</h2>
+          <p>{t.howSub}</p>
+        </div>
+        <div className="steps">
+          {t.steps.map((step, index) => (
+            <article className="step" key={step[0]}>
+              <div className={`step-number step-${index + 1}`}>{String(index + 1).padStart(2, "0")}</div>
+              <span>{step[0]}</span>
+              <h3>{step[1]}</h3>
+              <p>{step[2]}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <CampaignRules />
+
+      <section className="registration-zone" id="register">
+        <div className="registration-copy">
+          <p className="section-kicker">START YOUR WONDER JOURNEY</p>
+          <h2>{t.formTitle}</h2>
+          <p>{t.formSub}</p>
+          <div className="trust-list">
+            <span>● {language === "th" ? "ข้อมูลปลอดภัย" : "Secure data"}</span>
+            <span>● {language === "th" ? "ใช้ได้ทุกสัญชาติ" : "All nationalities"}</span>
+            <span>● {language === "th" ? "ตรวจสอบสถานะได้" : "Trackable status"}</span>
+          </div>
+        </div>
+        <form className="form-card" onSubmit={submitRegistration}>
+          <div className="form-progress" aria-hidden="true"><b>1</b><span /><i>2</i><span /><i>3</i></div>
+          <div className="form-grid">
+            <label>{t.firstName}<input name="firstName" autoComplete="given-name" required maxLength={80} /></label>
+            <label>{t.lastName}<input name="lastName" autoComplete="family-name" required maxLength={80} /></label>
+            <label className="full">{t.email}<input name="email" type="email" autoComplete="email" required maxLength={120} /></label>
+            <label>{t.country}<input name="country" autoComplete="country-name" required maxLength={80} defaultValue={language === "th" ? "Thailand" : ""} /></label>
+            <div className="mobile-field">
+              <span className="mobile-group-label">{t.mobile}</span>
+              <div className="mobile-fields">
+                <label className="calling-code">
+                  {t.callingCode}
+                  <select name="callingCode" autoComplete="tel-country-code" required defaultValue="+66">
+                    {CALLING_CODES.map((entry) => (
+                      <option key={entry.value} value={entry.value}>
+                        {entry.value} {language === "th" ? entry.th : entry.en}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="mobile-national">
+                  {t.mobileNational}
+                  <input
+                    name="mobile"
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    required
+                    maxLength={15}
+                    placeholder="812345678"
+                    aria-describedby="mobile-hint"
+                  />
+                </label>
+              </div>
+              <p className="field-hint" id="mobile-hint">{t.mobileHint}</p>
+            </div>
+          </div>
+          <label className="consent"><input name="consent" type="checkbox" value="accepted" required /><span>{t.accept}</span></label>
+          <button className="button button-coral button-block" disabled={busy === "register"}>{busy === "register" ? "…" : t.submitRegister}</button>
+          {registration && <div className="success" role="status"><span>{t.registered}</span><strong>{registration.participantId}</strong><small>{t.saveId}</small></div>}
+        </form>
+      </section>
+
+      <section className="section claim-zone" id="claim">
+        <div className="section-heading compact">
+          <p className="section-kicker">RECEIPT VERIFICATION</p>
+          <h2>{t.claimTitle}</h2>
+          <p>{t.claimSub}</p>
+        </div>
+        <form className="claim-form" onSubmit={onSubmitClaim}>
+          <label>{t.participantId}<input name="participantId" required defaultValue={registration?.participantId || ""} placeholder="WIM-69-XXXXXX" /></label>
+          <label>{t.merchant}<input name="merchant" required maxLength={120} /></label>
+          <label>{t.receiptNo}<input name="receiptNo" required maxLength={80} /></label>
+          <label>{t.purchaseDate}<input name="purchaseDate" type="date" required /></label>
+          <label>{t.amount}<input name="amount" type="number" inputMode="decimal" min="0.01" step="0.01" required /></label>
+          <label className="upload">{t.receiptImage}<input name="receipt" type="file" accept="image/jpeg,image/png,image/webp" required /><small>JPG, PNG, WEBP · Auto-optimized before upload</small></label>
+          <button className="button button-navy" disabled={busy === "claim"}>{busy === "claim" ? "…" : t.submitClaim}</button>
+          {claim && <div className="success inline" role="status"><span>{t.claimSent}</span><strong>{claim.claimId}</strong></div>}
+        </form>
+      </section>
+
+      <section className="status-zone" id="status">
+        <div>
+          <p className="section-kicker">PARTICIPANT ID</p>
+          <h2>{t.statusTitle}</h2>
+          <p>{t.statusSub}</p>
+        </div>
+        <form className="status-form" onSubmit={checkStatus}>
+          <label className="sr-only" htmlFor="status-id">{t.participantId}</label>
+          <input id="status-id" name="participantId" required placeholder="WIM-69-XXXXXX" defaultValue={registration?.participantId || ""} />
+          <button className="button button-amber" disabled={busy === "status"}>{busy === "status" ? "…" : t.check}</button>
+        </form>
+        {status && <div className="status-results" role="status">
+          <div><span>{t.claims}</span><strong>{status.claimCount}</strong></div>
+          <div><span>{t.verified}</span><strong>{status.verifiedCount}</strong></div>
+          <div><span>{t.pending}</span><strong>{status.pendingCount}</strong></div>
+          <div><span>{t.rights}</span><strong>{status.rightsAwarded ?? 0}</strong></div>
+          <div className="status-list">
+            <span>{t.coupons}</span>
+            {(status.coupons?.length ?? 0) === 0 ? (
+              <strong>{t.noCoupons}</strong>
+            ) : (
+              <ul>
+                {status.coupons?.map((coupon) => (
+                  <li key={coupon.id}>
+                    {coupon.id} · {coupon.status}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div className="status-list">
+            <span>{t.instantRewards}</span>
+            {(status.instantRewards?.length ?? 0) === 0 ? (
+              <strong>{t.noRewards}</strong>
+            ) : (
+              <ul>
+                {status.instantRewards?.map((reward) => (
+                  <li key={reward.id}>
+                    {reward.skuCode} · {reward.skuNameTh} · {reward.status}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>}
+      </section>
+
+      {error && <div className="error-toast" role="alert"><button onClick={() => setError("")} aria-label="Close">×</button>{error}</div>}
+      <footer>
+        <div className="footer-logos">
+          <img className="footer-aot-logo" src="/aot-suvarnabhumi-logo-v2.png" alt="AOT Suvarnabhumi Airport" />
+          <img className="footer-campaign-logo" src="/campaign-header-footer-logo-m1.png" alt="20th Anniversary AOT Suvarnabhumi Airport" />
+        </div>
+        <div className="footer-copy"><strong>{t.footer}</strong><span>{t.airport}</span></div>
+      </footer>
+    </main>
+  );
+}

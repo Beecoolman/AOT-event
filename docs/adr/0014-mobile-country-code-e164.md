@@ -1,0 +1,3 @@
+# 0014. Mobile captured as country calling code plus national number
+
+Registration collects a country calling code and a national mobile number as separate inputs, distinct from the existing residence `country` text field (which remains). The system stores a single E.164 mobile value for uniqueness and exports; optional separate storage of the calling code is allowed for UI prefills, but duplicate checks use only the E.164 form. Residence country does not force the calling code (prefill allowed; Participant may change it). Invalid or too-short national numbers for the selected calling code are rejected at register.

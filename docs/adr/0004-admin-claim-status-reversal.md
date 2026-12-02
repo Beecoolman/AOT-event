@@ -1,0 +1,3 @@
+# 0004. Admin may reverse Claim Status between verified and rejected
+
+Only the Admin role may change a Claim after the first review, and only between `verified` and `rejected` (never back to `pending`). Staff perform the initial pending review only. Reversing `verified` → `rejected` withdraws that Claim’s Campaign Rights, cancels its Lucky Draw Coupon, and marks any Instant Reward from that Claim as revoked without restoring stock. Reversing `rejected` → `verified` re-runs the normal verify outcomes (rights, new Coupon, Instant Win). Every reversal requires a reason and an audit log entry. Stock is not restored on revoke to avoid gaming repeated verify/reject cycles.
