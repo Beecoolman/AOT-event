@@ -8,7 +8,7 @@ Campaign site for **THE WONDER IN MOTION** (AOT Suvarnabhumi co-marketing).
 - React
 - Tailwind CSS
 - Prisma ORM **6.19.x** + PostgreSQL (see ADR-0017)
-- Amazon S3 for receipt images
+- Receipt images on a Railway volume (see ADR-0018)
 - Deployed on Railway
 
 ## Prerequisites
@@ -16,7 +16,6 @@ Campaign site for **THE WONDER IN MOTION** (AOT Suvarnabhumi co-marketing).
 - Node.js `>=22.13.0`
 - pnpm (version pinned in `package.json` → `packageManager`)
 - PostgreSQL connection string (`DATABASE_URL`)
-- S3 bucket credentials (`AWS_*`)
 - Admin session secret (`SESSION_SECRET`)
 - Optional first Admin bootstrap (`ADMIN_BOOTSTRAP_EMAIL`, `ADMIN_BOOTSTRAP_PASSWORD`) when no Admin Users exist
 
@@ -38,19 +37,22 @@ pnpm test
 
 ## Deploy (Railway)
 
-`railway.json` holds the build / pre-deploy / start commands.
+Build / deploy settings live on the Railway service (no `railway.json`).
 
-1. Add a **PostgreSQL** service and an app service connected to this repo.
-2. On the app service set `DATABASE_URL=${{Postgres.DATABASE_URL}}` plus `SESSION_SECRET`, `ADMIN_BOOTSTRAP_*` and `AWS_*`.
-3. Each deploy runs `pnpm run db:deploy` before starting, so schema changes ship as files under `prisma/migrations/`.
+1. Services: **Postgres** and **web** (this app).
+2. `web` settings: builder Railpack, build `pnpm run build`, pre-deploy `pnpm run db:deploy`, start `pnpm start`, healthcheck `/`. Each deploy applies committed migrations under `prisma/migrations/` before starting.
+3. `web` variables: `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `SESSION_SECRET`, `ADMIN_BOOTSTRAP_*`.
 4. After the first deploy only, run the seed once: `railway run pnpm db:seed`. Do not rerun it on a live campaign: it re-randomises SKU stock.
+5. Receipt images are written to the volume mounted on `web` at `/data` (`/data/receipts/<claimId>.<ext>`). A service with a volume runs one replica and has a short downtime on every redeploy. The volume has no backup schedule.
+
+Locally, receipts go to `./.data/receipts/` (or `RECEIPT_STORAGE_DIR`).
 
 ## Layout
 
 - `src/app/` — routes and thin API handlers
 - `src/app/admin/` — Admin login and Claim review routes
 - `src/domain/` — Campaign types and validation rules
-- `src/repositories/` — Prisma (PostgreSQL) and S3 adapters
+- `src/repositories/` — Prisma (PostgreSQL) and file-system receipt storage
 - `src/services/` — register / claim / status / review orchestration
 - `src/components/` — UI (campaign + admin)
 - `src/lib/` — client helpers (non-domain)

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (supersedes 0001; database superseded by [0017](./0017-postgresql-on-railway.md))
+Accepted (supersedes 0001; database superseded by [0017](./0017-postgresql-on-railway.md); receipt storage superseded by [0018](./0018-receipt-storage-railway-volume.md))
 
 ## Decision
 

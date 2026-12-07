@@ -6,7 +6,7 @@ import { createPrismaInstantRewardIssuanceRepository } from "../repositories/ins
 import { createPrismaInstantRewardSkuRepository } from "../repositories/instant-reward-sku-repository.ts";
 import { createPrismaLuckyDrawCouponRepository } from "../repositories/lucky-draw-coupon-repository.ts";
 import { createPrismaParticipantRepository } from "../repositories/participant-repository.ts";
-import { createS3ReceiptStorage } from "../repositories/receipt-storage.ts";
+import { createVolumeReceiptStorage } from "../repositories/receipt-storage.ts";
 import type { AdminUserRepository, AuditLogRepository } from "../repositories/admin-types.ts";
 import type {
   CampaignConfigRepository,
@@ -40,7 +40,7 @@ export function getCampaignDeps(): CampaignDeps {
     instantRewardIssuances: createPrismaInstantRewardIssuanceRepository(),
     campaignConfig: createPrismaCampaignConfigRepository(),
     get receipts() {
-      if (!receipts) receipts = createS3ReceiptStorage();
+      if (!receipts) receipts = createVolumeReceiptStorage();
       return receipts;
     },
   };
