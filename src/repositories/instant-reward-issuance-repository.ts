@@ -68,18 +68,25 @@ export function createPrismaInstantRewardIssuanceRepository(): InstantRewardIssu
       return row ? mapIssuanceWithSku(row) : null;
     },
     async listByParticipantId(participantId) {
-      const rows = await prisma.instantRewardIssuance.findMany({ where: { participantId } });
+      const rows = await prisma.instantRewardIssuance.findMany({
+        where: { participantId },
+        orderBy: { createdAt: "asc" },
+      });
       return rows.map(mapIssuance);
     },
     async listByParticipantIdWithSku(participantId) {
       const rows = await prisma.instantRewardIssuance.findMany({
         where: { participantId },
+        orderBy: { createdAt: "asc" },
         include: { sku: { select: { code: true, nameTh: true } } },
       });
       return rows.map(mapIssuanceWithSku);
     },
     async listByClaimId(claimId) {
-      const rows = await prisma.instantRewardIssuance.findMany({ where: { claimId } });
+      const rows = await prisma.instantRewardIssuance.findMany({
+        where: { claimId },
+        orderBy: { createdAt: "asc" },
+      });
       return rows.map(mapIssuance);
     },
     async countNonRevokedByParticipantId(participantId) {

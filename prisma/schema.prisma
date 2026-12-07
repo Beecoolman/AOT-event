@@ -3,12 +3,12 @@ generator client {
 }
 
 datasource db {
-  provider = "mongodb"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model Participant {
-  id          String   @id @map("_id")
+  id          String   @id
   email       String   @unique
   firstName   String
   lastName    String
@@ -24,7 +24,7 @@ model Participant {
 }
 
 model Claim {
-  id                 String      @id @map("_id")
+  id                 String      @id
   participantId      String
   participant        Participant @relation(fields: [participantId], references: [id])
   merchant           String
@@ -50,7 +50,7 @@ model Claim {
 }
 
 model AdminUser {
-  id           String   @id @map("_id")
+  id           String   @id
   email        String   @unique
   passwordHash String
   role         String
@@ -59,7 +59,7 @@ model AdminUser {
 }
 
 model AuditLog {
-  id               String   @id @map("_id")
+  id               String   @id
   actorAdminUserId String
   action           String
   subjectType      String
@@ -73,7 +73,7 @@ model AuditLog {
 }
 
 model LuckyDrawCoupon {
-  id            String      @id @map("_id")
+  id            String      @id
   claimId       String      @unique
   claim         Claim       @relation(fields: [claimId], references: [id])
   participantId String
@@ -89,7 +89,7 @@ model LuckyDrawCoupon {
 }
 
 model InstantRewardSku {
-  id                    String                  @id @map("_id")
+  id                    String                  @id
   code                  String                  @unique
   nameTh                String
   nameEn                String?
@@ -103,7 +103,7 @@ model InstantRewardSku {
 }
 
 model InstantRewardIssuance {
-  id            String           @id @map("_id")
+  id            String           @id
   claimId       String
   claim         Claim            @relation(fields: [claimId], references: [id])
   participantId String
@@ -121,7 +121,7 @@ model InstantRewardIssuance {
 }
 
 model CampaignConfig {
-  id                              String   @id @map("_id")
+  id                              String   @id
   rightsPerVerifiedClaim          Int      @default(1)
   maxInstantRewardsPerParticipant Int      @default(1)
   noWinProbabilityPercent         Int      @default(100)

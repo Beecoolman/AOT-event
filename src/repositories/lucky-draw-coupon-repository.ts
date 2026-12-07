@@ -52,7 +52,10 @@ export function createPrismaLuckyDrawCouponRepository(): LuckyDrawCouponReposito
       return row ? mapCoupon(row) : null;
     },
     async listByParticipantId(participantId) {
-      const rows = await prisma.luckyDrawCoupon.findMany({ where: { participantId } });
+      const rows = await prisma.luckyDrawCoupon.findMany({
+        where: { participantId },
+        orderBy: { createdAt: "asc" },
+      });
       return rows.map(mapCoupon);
     },
     async deleteById(id) {

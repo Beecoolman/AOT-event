@@ -70,7 +70,10 @@ export function createPrismaClaimRepository(): ClaimRepository {
       return row ? mapClaim(row) : null;
     },
     async listByParticipantId(participantId) {
-      const rows = await prisma.claim.findMany({ where: { participantId } });
+      const rows = await prisma.claim.findMany({
+        where: { participantId },
+        orderBy: { createdAt: "asc" },
+      });
       return rows.map(mapClaim);
     },
     async setReceiptObjectKey({ id, receiptObjectKey }) {

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (supersedes 0001)
+Accepted (supersedes 0001; database superseded by [0017](./0017-postgresql-on-railway.md))
 
 ## Decision
 

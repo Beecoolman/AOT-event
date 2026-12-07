@@ -30,7 +30,7 @@ export function createPrismaInstantRewardSkuRepository(): InstantRewardSkuReposi
   const prisma = getPrisma();
   return {
     async listAll() {
-      const rows = await prisma.instantRewardSku.findMany();
+      const rows = await prisma.instantRewardSku.findMany({ orderBy: { code: "asc" } });
       return rows.map(mapSku);
     },
     async findById(id) {
