@@ -42,7 +42,7 @@ Build / deploy settings live on the Railway service (no `railway.json`).
 1. Services: **Postgres** and **web** (this app).
 2. `web` settings: builder Railpack, build `pnpm run build`, pre-deploy `pnpm run db:deploy`, start `pnpm start`, healthcheck `/`. Each deploy applies committed migrations under `prisma/migrations/` before starting.
 3. `web` variables: `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `SESSION_SECRET`, `ADMIN_BOOTSTRAP_*`.
-4. After the first deploy only, run the seed once: `railway run pnpm db:seed`. Do not rerun it on a live campaign: it re-randomises SKU stock.
+4. After the first deploy only, run the seed once inside the running service: `railway ssh --service web -- pnpm db:seed` (`railway run` executes locally and cannot reach `postgres.railway.internal`). Do not rerun it on a live campaign: it re-randomises SKU stock.
 5. Receipt images are written to the volume mounted on `web` at `/data` (`/data/receipts/<claimId>.<ext>`). A service with a volume runs one replica and has a short downtime on every redeploy. The volume has no backup schedule.
 
 Locally, receipts go to `./.data/receipts/` (or `RECEIPT_STORAGE_DIR`).
