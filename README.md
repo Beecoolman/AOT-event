@@ -1,6 +1,6 @@
 # aot-event
 
-Campaign site for **THE WONDER IN MOTION** (AOT Suvarnabhumi co-marketing).
+Campaign site for **A WONDERFUL JOURNEY DRIVEN by Suvarnabhumi Airport** (AOT Suvarnabhumi co-marketing).
 
 ## Stack
 

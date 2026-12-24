@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-07-30T17:26:48Z",
-  "title": "Design System: THE WONDER IN MOTION",
+  "title": "Design System: A WONDERFUL JOURNEY DRIVEN by Suvarnabhumi Airport",
   "extensions": {
     "colorMeta": {
       "apron-navy": {
@@ -140,7 +140,7 @@
       "kind": "custom",
       "refersTo": null,
       "description": "Sky uppercase label — campaign kicker system.",
-      "html": "<p class=\"ds-kicker\">THE WONDER IN MOTION · AOT CO-MARKETING 2569</p>",
+      "html": "<p class=\"ds-kicker\">A WONDERFUL JOURNEY DRIVEN · AOT CO-MARKETING 2569</p>",
       "css": ".ds-kicker { margin: 0; color: #7fcdff; font-family: Kanit, Tahoma, Arial, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }"
     },
     {

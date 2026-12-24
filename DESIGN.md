@@ -1,5 +1,5 @@
 ---
-name: THE WONDER IN MOTION
+name: A WONDERFUL JOURNEY DRIVEN by Suvarnabhumi Airport
 description: AOT Suvarnabhumi 20th-anniversary campaign — celebratory, premium, trustworthy airport participation surface.
 colors:
   apron-navy: "#102552"
@@ -101,7 +101,7 @@ components:
     padding: "8px 13px"
 ---
 
-# Design System: THE WONDER IN MOTION
+# Design System: A WONDERFUL JOURNEY DRIVEN by Suvarnabhumi Airport
 
 ## 1. Overview
 
@@ -125,7 +125,8 @@ The system explicitly rejects generic SaaS landings, flash-sale coupon aesthetic
 A cool institutional palette: deep apron navy as the brand field, terminal mist as the light field, sky as wayfinding, gold as the rare action voice.
 
 ### Primary
-- **Deep Apron Navy** (`#102552` / `--navy`, `--navy-deep`, `--ink`): Header, hero shade base, registration and status bands, footer, primary text on light surfaces. This is the institutional voice—use it as large fields, not thin decoration.
+- **Deep Apron Navy** (`#102552` / `--navy`, `--ink`): Registration and status bands, primary text
+- **Night Navy** (`#01103a` / `--navy-deep`): Header, hero shade, prize band, rules masthead, footer. Sampled from the darkest part of `hero-earth.webp`; white and light-blue logos sit only on this or darker artwork on light surfaces. This is the institutional voice—use it as large fields, not thin decoration.
 
 ### Secondary
 - **Sky Signal** (`#7fcdff` / `--sky`, `--sky-soft`): Eyebrows, kickers, focus rings, link accents, step markers, borders that need “wayfinding” energy. On navy, it reads as terminal LED clarity.
@@ -149,7 +150,7 @@ A cool institutional palette: deep apron navy as the brand field, terminal mist 
 **Font:** Kanit for display, body and labels in Thai and English. It has no Chinese glyphs, so Chinese uses PingFang SC / Microsoft YaHei / Noto Sans SC from the device.
 
 ### Hierarchy
-- **Display** (700, `clamp(58px, 6.3vw, 104px)`, line-height 0.88, letter-spacing -0.06em): Hero campaign title only (`THE WONDER` / `IN MOTION`). Gold span for the secondary line.
+- **Display** (700, `clamp(58px, 6.3vw, 104px)`, line-height 0.88, letter-spacing -0.06em): Reserved for a hero campaign title. The hero currently shows the name through the logo image.
 - **Headline** (600, `clamp(36px, 4.6vw, 68px)`, line-height 1.16, letter-spacing -0.035em): Section titles (how, register, claim, rules).
 - **Title** (600, ~20–28px): Step headings, accordion titles, contact headings.
 - **Body** (400, 17px, line-height 1.75): Intro copy and section support; keep ~65–75ch where layout allows (`max-width` ~650–790px on key blocks).

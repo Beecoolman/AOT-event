@@ -10,7 +10,7 @@ Passengers and shoppers at Suvarnabhumi Airport (Thai and English) who need to r
 
 ## Product Purpose
 
-Online participation surface for **THE WONDER IN MOTION**, the AOT Suvarnabhumi co-marketing campaign. Success means a Participant can obtain a Digital Participant ID, submit Claims with receipts, track verification status, and understand prizes and rules—with institutional clarity under the AOT brand.
+Online participation surface for **A WONDERFUL JOURNEY DRIVEN by Suvarnabhumi Airport**, the AOT Suvarnabhumi co-marketing campaign. Success means a Participant can obtain a Digital Participant ID, submit Claims with receipts, track verification status, and understand prizes and rules—with institutional clarity under the AOT brand.
 
 Admin review tools exist as a secondary product surface; they serve Staff and Admin Users and must not redefine the public campaign voice.
 

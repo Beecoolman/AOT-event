@@ -2,7 +2,8 @@
 
 :root {
   --navy: #102552;
-  --navy-deep: #102552;
+  /* Darkest tone of the hero-earth artwork, so header, hero and prize band read as one surface. */
+  --navy-deep: #01103a;
   --sky: #7fcdff;
   --sky-soft: #7fcdff;
   --gold: #bc9c6a;
@@ -26,13 +27,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 
-.site-header { height: 74px; padding: 0 clamp(18px, 4vw, 70px); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: rgba(16,37,82,.98); color: var(--white); position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(127,205,255,.28); backdrop-filter: blur(12px); }
+.site-header { height: 74px; padding: 0 clamp(18px, 4vw, 70px); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--navy-deep); color: var(--white); position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(127,205,255,.28); backdrop-filter: blur(12px); }
 .brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .brand img { display: block; object-fit: contain; object-position: left center; }
 .brand .header-aot-logo { width: clamp(190px, 18vw, 278px); max-height: 48px; }
 .brand-divider { width: 1px; height: 38px; background: rgba(127,205,255,.34); }
-.brand .header-campaign-logo { width: 44px; height: 50px; object-position: center; }
-nav { display: flex; gap: 30px; font-size: 14px; }
+.brand .header-campaign-logo { width: 68px; height: 50px; object-position: center; }
+nav { display: flex; gap: 30px; font-size: 14px; white-space: nowrap; }
 nav a { color: rgba(239,247,255,.76); transition: color .18s ease; }
 nav a:hover { color: var(--white); }
 .header-actions { display: flex; align-items: center; gap: 12px; }
@@ -43,7 +44,7 @@ nav a:hover { color: var(--white); }
 .button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
 .button:hover { transform: translateY(-2px); }
 .button:disabled { cursor: wait; opacity: .65; transform: none; }
-.button-small { min-height: 38px; padding: 0 16px; background: var(--gold); color: var(--navy-deep); }
+.button-small { white-space: nowrap; min-height: 38px; padding: 0 16px; background: var(--gold); color: var(--navy-deep); }
 .button-coral { background: var(--gold); color: var(--navy-deep); box-shadow: 0 12px 30px rgba(188,156,106,.24); }
 .button-ghost { color: var(--white); border: 1px solid rgba(239,247,255,.5); background: rgba(239,247,255,.05); }
 .button-navy { background: var(--navy); color: var(--white); }
@@ -52,11 +53,12 @@ nav a:hover { color: var(--white); }
 
 .hero { min-height: calc(100vh - 74px); position: relative; overflow: hidden; background: var(--navy-deep); color: var(--white); display: flex; align-items: center; }
 .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,37,82,.34) 0%, rgba(16,37,82,.18) 38%, rgba(16,37,82,.04) 68%, transparent 100%), linear-gradient(0deg, rgba(16,37,82,.54), transparent 38%); }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(1,16,58,.82) 0%, rgba(1,16,58,.55) 38%, transparent 68%), linear-gradient(0deg, rgba(1,16,58,.7), transparent 38%); }
+.hero-car { position: absolute; z-index: 1; right: clamp(-40px, -1vw, 0px); bottom: 118px; width: min(56vw, 1080px); height: auto; filter: drop-shadow(0 26px 22px rgba(0,4,20,.75)); pointer-events: none; }
 .hero-content { width: min(760px, 60vw); position: relative; z-index: 2; padding: 74px clamp(28px, 6vw, 98px) 160px; }
 .eyebrow, .section-kicker { color: var(--sky); font-family: var(--font-campaign); font-size: 12px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
 .hero .eyebrow { color: var(--sky-soft); }
-.campaign-logo { display: block; width: clamp(260px, 25vw, 360px); height: auto; margin: 18px 0 22px; filter: drop-shadow(0 18px 32px rgba(0,0,0,.22)); }
+.campaign-logo { display: block; width: clamp(230px, 21vw, 330px); height: auto; margin: 14px 0 20px; filter: drop-shadow(0 18px 32px rgba(0,0,0,.22)); }
 .hero h1 { margin: 20px 0 14px; font-family: var(--font-campaign); font-size: clamp(58px, 6.3vw, 104px); line-height: .88; letter-spacing: -.06em; font-weight: 700; }
 .hero h1 span, .hero h1 em { display: block; }
 .hero h1 em { color: var(--gold-light); font-style: normal; margin-left: 0; }
@@ -64,9 +66,9 @@ nav a:hover { color: var(--white); }
 .campaign-lockup { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 18px; }
 .campaign-lockup strong { color: var(--white); font-family: var(--font-campaign); font-size: 18px; letter-spacing: .025em; }
 .campaign-lockup span { color: var(--sky-soft); font-size: 18px; font-weight: 600; }
-.hero-intro { max-width: 650px; font-size: 17px; line-height: 1.8; color: rgba(239,247,255,.78); }
-.hero-actions { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
-.prize-band { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; min-height: 108px; display: flex; align-items: center; gap: 24px; padding: 22px clamp(28px, 6vw, 98px); background: rgba(16,37,82,.95); border-top: 1px solid rgba(239,247,255,.14); backdrop-filter: blur(10px); }
+.hero-intro { max-width: min(560px, 36vw); font-size: 17px; line-height: 1.8; color: rgba(239,247,255,.78); }
+.hero-actions { max-width: 35vw; margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+.prize-band { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; min-height: 108px; display: flex; align-items: center; gap: 24px; padding: 22px clamp(28px, 6vw, 98px); background: rgba(1,16,58,.95); border-top: 1px solid rgba(239,247,255,.14); backdrop-filter: blur(10px); }
 .prize-band div:not(.prize-accent) { display: grid; gap: 6px; }
 .prize-band span { font-family: var(--font-campaign); font-size: 11px; letter-spacing: .16em; color: rgba(239,247,255,.7); }
 .prize-band strong { font-family: var(--font-campaign); font-size: clamp(20px, 2vw, 30px); font-weight: 600; }
@@ -145,10 +147,10 @@ input:focus, select:focus { border-color: var(--sky); outline-color: var(--sky);
 .status-results strong { font-size: 34px; color: var(--gold-light); }
 
 .full-rules { background: var(--off-white); color: var(--ink); }
-.rules-masthead { display: grid; grid-template-columns: minmax(180px, 280px) minmax(0, 1fr); gap: clamp(30px, 6vw, 84px); align-items: center; padding-bottom: 54px; border-bottom: 1px solid var(--line); }
-.rules-masthead > img { width: 100%; max-height: 310px; object-fit: contain; filter: drop-shadow(0 20px 36px rgba(16,37,82,.16)); }
-.rules-masthead h2 { margin: 10px 0 20px; font-size: clamp(38px, 5vw, 70px); line-height: 1.12; letter-spacing: -.04em; font-weight: 600; color: var(--navy-deep); }
-.rules-masthead p:not(.section-kicker) { margin: 8px 0; max-width: 800px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+.rules-masthead { display: grid; grid-template-columns: minmax(180px, 280px) minmax(0, 1fr); gap: clamp(30px, 6vw, 84px); align-items: center; margin: -100px calc(-1 * clamp(24px, 6vw, 96px)) 0; padding: 76px clamp(24px, 6vw, 96px); background: linear-gradient(90deg, rgba(1,16,58,.55), rgba(1,16,58,.86) 45%), url("/hero-earth.webp") center 20% / cover var(--navy-deep); color: var(--white); }
+.rules-masthead > img { width: 100%; height: auto; max-height: 340px; object-fit: contain; }
+.rules-masthead h2 { margin: 10px 0 20px; font-size: clamp(38px, 5vw, 70px); line-height: 1.12; letter-spacing: -.04em; font-weight: 600; color: var(--white); }
+.rules-masthead p:not(.section-kicker) { margin: 8px 0; max-width: 800px; color: rgba(239,247,255,.82); font-size: 17px; line-height: 1.75; }
 .rule-highlights { margin: 44px 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--navy-deep); color: var(--white); border-radius: 18px; overflow: hidden; box-shadow: 0 22px 54px rgba(16,37,82,.15); }
 .rule-highlights div { min-height: 118px; padding: 24px; display: grid; align-content: center; gap: 8px; border-right: 1px solid rgba(239,247,255,.14); }
 .rule-highlights div:last-child { border-right: 0; }
@@ -197,16 +199,23 @@ input:focus, select:focus { border-color: var(--sky); outline-color: var(--sky);
 footer { min-height: 140px; background: var(--navy-deep); color: var(--white); padding: 30px clamp(24px, 6vw, 96px); display: flex; justify-content: space-between; align-items: center; gap: 28px; border-top: 1px solid rgba(127,205,255,.24); }
 .footer-logos { display: flex; align-items: center; gap: 26px; }
 .footer-aot-logo { width: min(250px, 26vw); max-height: 54px; object-fit: contain; }
-.footer-campaign-logo { width: 68px; height: 76px; object-fit: contain; }
+.footer-campaign-logo { width: 100px; height: 76px; object-fit: contain; }
 .footer-copy { display: grid; gap: 6px; text-align: right; }
 .footer-copy span { color: rgba(239,247,255,.62); }
 .error-toast { position: fixed; right: 24px; bottom: 24px; z-index: 50; max-width: 420px; background: #8d2f21; color: white; border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.3); padding: 16px 44px 16px 18px; }
 .error-toast button { position: absolute; right: 10px; top: 8px; border: 0; background: transparent; color: white; font-size: 24px; cursor: pointer; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-@media (max-width: 1050px) {
+@media (max-width: 1220px) {
   nav { display: none; }
-  .hero-content { width: 72vw; }
+}
+
+@media (max-width: 1050px) {
+  /* Not enough width beside the copy: the car moves below it. */
+  .hero { align-items: flex-start; }
+  .hero-content { width: 100%; padding-top: 48px; padding-bottom: calc(150px + min(48vw, 400px)); }
+  .hero-intro, .hero-actions { max-width: 650px; }
+  .hero-car { right: 50%; transform: translateX(50%); bottom: 124px; width: min(94vw, 820px); }
   .steps { grid-template-columns: 1fr 1fr; }
   .step:nth-child(2) { border-right: 0; }
   .step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
@@ -218,17 +227,18 @@ footer { min-height: 140px; background: var(--navy-deep); color: var(--white); p
 @media (max-width: 700px) {
   .site-header { height: 64px; padding: 0 12px; gap: 10px; }
   .brand { gap: 8px; }
-  .brand .header-aot-logo { width: 150px; max-height: 38px; }
+  .brand .header-aot-logo { width: 132px; max-height: 38px; }
   .brand-divider { height: 30px; }
-  .brand .header-campaign-logo { width: 32px; height: 38px; }
+  .brand .header-campaign-logo { width: 46px; height: 34px; }
   .header-actions { gap: 8px; }
   .header-rules-link { font-size: 11px; }
   .language { padding: 0 6px; font-size: 16px; }
   .button-small { display: none; }
   .hero { min-height: 900px; align-items: flex-start; }
   .hero-image { object-position: 70% center; opacity: 1; }
-  .hero-shade { background: linear-gradient(180deg, rgba(16,37,82,.72) 4%, rgba(16,37,82,.32) 56%, rgba(16,37,82,.90) 84%); }
-  .hero-content { width: 100%; padding: 54px 22px 170px; }
+  .hero-shade { background: linear-gradient(180deg, rgba(1,16,58,.6) 4%, rgba(1,16,58,.45) 60%, rgba(1,16,58,.85) 90%); }
+  .hero-car { right: 50%; transform: translateX(50%); bottom: 134px; width: min(104vw, 560px); }
+  .hero-content { width: 100%; padding: 40px 22px calc(150px + min(50vw, 270px)); }
   .hero h1 { font-size: clamp(54px, 19vw, 84px); margin-top: 15px; }
   .hero h2 { margin-top: 28px; }
   .hero-intro { font-size: 15px; }
@@ -245,7 +255,7 @@ footer { min-height: 140px; background: var(--navy-deep); color: var(--white); p
   .status-form { grid-template-columns: 1fr; }
   .status-results { grid-template-columns: 1fr; }
   .status-results div { border-right: 0; border-bottom: 1px solid rgba(239,247,255,.15); }
-  .rules-masthead { grid-template-columns: 1fr; }
+  .rules-masthead { grid-template-columns: 1fr; margin: -72px -20px 0; padding: 56px 20px; }
   .rules-masthead > img { width: min(250px, 72vw); justify-self: center; }
   .rule-highlights { grid-template-columns: 1fr 1fr; }
   .rule-highlights div:nth-child(2) { border-right: 0; }

@@ -108,10 +108,10 @@ export function CampaignPage() {
   return (
     <main>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="THE WONDER IN MOTION home">
-          <img className="header-aot-logo" src="/aot-suvarnabhumi-logo-v2.png" alt="AOT Suvarnabhumi Airport" />
+        <a className="brand" href="#top" aria-label={t.campaignName}>
+          <img className="header-aot-logo" src="/aot-suvarnabhumi-logo-white.webp" alt="AOT Suvarnabhumi Airport" />
           <span className="brand-divider" aria-hidden="true" />
-          <img className="header-campaign-logo" src="/campaign-header-footer-logo-m1.png" alt="20th Anniversary AOT Suvarnabhumi Airport" />
+          <img className="header-campaign-logo" src="/campaign-emblem-20.webp" alt="20th Anniversary AOT Suvarnabhumi Airport" />
         </a>
         <nav aria-label="Main navigation">
           <a href="#how">{t.navHow}</a>
@@ -129,12 +129,12 @@ export function CampaignPage() {
       </header>
 
       <section className="hero" id="top">
-        <img className="hero-image" src="/artboard-14project-m1.jpg" alt="ภาพแคมเปญ THE WONDER IN MOTION พร้อม Mercedes-Benz CLA 250+ Electric ณ ท่าอากาศยานสุวรรณภูมิ" />
+        <img className="hero-image" src="/hero-earth.webp" alt="" />
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow">{t.eyebrow}</p>
-          <h1 className="sr-only">{t.titleA} {t.titleB} — {t.tagline}</h1>
-          <img className="campaign-logo" src="/campaign-hero-logo-m1.png" alt="20th Anniversary — THE WONDER IN MOTION — มหัศจรรย์แห่งการเดินทาง — SHOP. SMILE. FIND MORE. ช้อปสนุก สุขคูณสอง" />
+          <h1 className="sr-only">{t.campaignName}</h1>
+          <img className="campaign-logo" src="/campaign-logo-20.webp" width={905} height={1012} alt="20th Anniversary — A Wonderful Journey Driven by Suvarnabhumi Airport — SHOP. SMILE. FIND MORE." />
           <p className="hero-intro">{t.intro}</p>
           <div className="hero-actions">
             <a className="button button-coral" href="#register">{t.start}</a>
@@ -142,6 +142,7 @@ export function CampaignPage() {
             <a className="button button-ghost" href="#rules">{t.navRules}</a>
           </div>
         </div>
+        <img className="hero-car" src="/hero-car.webp" width={1670} height={757} alt={t.prize} />
         <div className="prize-band" id="prize">
           <div className="prize-accent" aria-hidden="true" />
           <div><span>{t.prizeLabel}</span><strong>{t.prize}</strong></div>
@@ -171,7 +172,7 @@ export function CampaignPage() {
 
       <section className="registration-zone" id="register">
         <div className="registration-copy">
-          <p className="section-kicker">START YOUR WONDER JOURNEY</p>
+          <p className="section-kicker">START YOUR WONDERFUL JOURNEY</p>
           <h2>{t.formTitle}</h2>
           <p>{t.formSub}</p>
           <div className="trust-list">
@@ -305,8 +306,8 @@ export function CampaignPage() {
       {error && <div className="error-toast" role="alert"><button onClick={() => setError("")} aria-label="Close">×</button>{error}</div>}
       <footer>
         <div className="footer-logos">
-          <img className="footer-aot-logo" src="/aot-suvarnabhumi-logo-v2.png" alt="AOT Suvarnabhumi Airport" />
-          <img className="footer-campaign-logo" src="/campaign-header-footer-logo-m1.png" alt="20th Anniversary AOT Suvarnabhumi Airport" />
+          <img className="footer-aot-logo" src="/aot-suvarnabhumi-logo-white.webp" alt="AOT Suvarnabhumi Airport" />
+          <img className="footer-campaign-logo" src="/campaign-emblem-20.webp" alt="20th Anniversary AOT Suvarnabhumi Airport" />
         </div>
         <div className="footer-copy"><strong>{t.footer}</strong><span>{t.airport}</span></div>
       </footer>

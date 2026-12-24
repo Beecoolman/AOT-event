@@ -160,7 +160,7 @@ export function CampaignRules() {
   return (
     <section className="section full-rules" id="rules" lang="th">
       <div className="rules-masthead">
-        <img src="/campaign-header-footer-logo-m1.png" alt="20th Anniversary AOT Suvarnabhumi Airport" />
+        <img src="/campaign-logo-20.webp" width={905} height={1012} alt="20th Anniversary — A Wonderful Journey Driven by Suvarnabhumi Airport" />
         <div>
           <p className="section-kicker">OFFICIAL CAMPAIGN INFORMATION</p>
           <h2>กติกาและเงื่อนไขการร่วมกิจกรรม</h2>
@@ -356,7 +356,7 @@ export function CampaignRules() {
 
       <div className="rules-closing">
         <strong>ร่วมช้อป ร่วมสนุก และค้นพบความสุขที่มากกว่า</strong>
-        <span>THE WONDER IN MOTION · SHOP. SMILE. FIND MORE. · ช้อปสนุก สุขคูณสอง</span>
+        <span>A WONDERFUL JOURNEY DRIVEN by Suvarnabhumi Airport · SHOP. SMILE. FIND MORE. · ช้อปสนุก สุขคูณสอง</span>
       </div>
     </section>
   );

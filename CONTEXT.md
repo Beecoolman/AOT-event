@@ -1,6 +1,6 @@
 # AOT Event Campaign
 
-Online participation surface for the AOT Suvarnabhumi co-marketing campaign "THE WONDER IN MOTION".
+Online participation surface for the AOT Suvarnabhumi co-marketing campaign "A WONDERFUL JOURNEY DRIVEN by Suvarnabhumi Airport".
 
 ## Language
 
