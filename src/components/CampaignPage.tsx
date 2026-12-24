@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { countriesFor } from "@/domain/countries";
+import { CALLING_CODES, countriesFor } from "@/domain/countries";
 import type { RegistrationErrorCode } from "@/domain/types";
 import { campaignCopy, LANGUAGES, type Language } from "@/i18n/campaign";
 import { CampaignRules } from "./CampaignRules";
@@ -34,10 +34,9 @@ export function CampaignPage() {
   const [busy, setBusy] = useState<"register" | "claim" | "status" | null>(null);
   const [error, setError] = useState("");
   const [country, setCountry] = useState("");
-  const [callingCountry, setCallingCountry] = useState("TH");
+  const [callingCode, setCallingCode] = useState("+66");
   const t = campaignCopy[language];
   const countries = countriesFor(language);
-  const callingCode = countries.find((entry) => entry.code === callingCountry)?.callingCode;
 
   useEffect(() => {
     document.documentElement.lang = LANGUAGES.find((entry) => entry.code === language)!.htmlLang;
@@ -138,7 +137,7 @@ export function CampaignPage() {
         <img className="hero-image" src="/hero-earth.webp" alt="" />
         <div className="hero-shade" />
         <div className="hero-content">
-          <p className="eyebrow">{t.eyebrow}</p>
+          <p className="eyebrow">{t.eyebrow.split(" · ").map((part) => <span key={part}>{part}</span>)}</p>
           <h1 className="sr-only">{t.campaignName}</h1>
           <img className="campaign-logo" src="/campaign-logo-20.webp" width={905} height={1012} alt="20th Anniversary — A Wonderful Journey Driven by Suvarnabhumi Airport — SHOP. SMILE. FIND MORE." />
           <p className="hero-intro">{t.intro}</p>
@@ -200,7 +199,7 @@ export function CampaignPage() {
                 onChange={(event) => {
                   setCountry(event.target.value);
                   const selected = countries.find((entry) => entry.en === event.target.value);
-                  if (selected) setCallingCountry(selected.code);
+                  if (selected) setCallingCode(selected.callingCode);
                 }}
               >
                 <option value="" disabled>{t.countryPlaceholder}</option>
@@ -210,30 +209,28 @@ export function CampaignPage() {
             <div className="mobile-field">
               <span className="mobile-group-label">{t.mobile}</span>
               <div className="mobile-fields">
-                <label className="calling-code">
-                  {t.callingCode}
-                  <select value={callingCountry} onChange={(event) => setCallingCountry(event.target.value)} required>
-                    {countries.map((entry) => (
-                      <option key={entry.code} value={entry.code}>
-                        {entry.callingCode} {entry[language]}
-                      </option>
-                    ))}
-                  </select>
-                  <input type="hidden" name="callingCode" value={callingCode} />
-                </label>
-                <label className="mobile-national">
-                  {t.mobileNational}
-                  <input
-                    name="mobile"
-                    type="tel"
-                    inputMode="numeric"
-                    autoComplete="tel-national"
-                    required
-                    maxLength={15}
-                    placeholder="812345678"
-                    aria-describedby="mobile-hint"
-                  />
-                </label>
+                <select
+                  className="calling-code"
+                  name="callingCode"
+                  aria-label={t.callingCode}
+                  value={callingCode}
+                  onChange={(event) => setCallingCode(event.target.value)}
+                  required
+                >
+                  {CALLING_CODES.map((code) => <option key={code} value={code}>{code}</option>)}
+                </select>
+                <input
+                  className="mobile-national"
+                  name="mobile"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  required
+                  maxLength={15}
+                  placeholder="812345678"
+                  aria-label={t.mobileNational}
+                  aria-describedby="mobile-hint"
+                />
               </div>
               <p className="field-hint" id="mobile-hint">{t.mobileHint}</p>
             </div>

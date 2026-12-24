@@ -224,6 +224,9 @@ export const COUNTRIES: readonly Country[] = [
   { code: "ZW", callingCode: "+263", en: "Zimbabwe", th: "ซิมบับเว", zh: "津巴布韦" },
 ];
 
+/** Each calling code once, in numeric order: several countries share one (+39, +1, ...). */
+export const CALLING_CODES = [...new Set(COUNTRIES.map((country) => country.callingCode))].sort((a, b) => Number(a) - Number(b));
+
 /** Display order per language: Thailand first, then alphabetical (pinyin for Chinese). */
 const ORDER: Record<Language, string> = {
   en: "TH AF AL DZ AD AO AI AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BA BW BR VG BN BG BF BI KH CM CA CV KY CF TD CL CN CO KM CG CD CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GF PF GA GM GE DE GH GI GR GL GD GP GU GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI XK KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MQ MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NC NZ NI NE NG KP MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RE RO RU RW WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA KR SS ES LK KN LC VC SD SR SE CH SY TW TJ TZ TL TG TO TT TN TR TM TC TV VI UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW",

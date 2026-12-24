@@ -146,7 +146,7 @@ export function AdminClaimDetailPage({ claimId }: { claimId: string }) {
                 <div>
                   {data.participant.firstName} {data.participant.lastName}
                   <br />
-                  {data.participant.email} · {data.participant.mobile}
+                  {data.participant.email}&nbsp;· {data.participant.mobile}
                 </div>
               ) : null}
               <div>ร้านค้า: {data.merchant}</div>

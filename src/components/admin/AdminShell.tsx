@@ -51,6 +51,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [me, setMe] = useState<AdminMe | null>(null);
   const [loading, setLoading] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const refresh = useCallback(async () => {
     const response = await fetch("/api/admin/me");
@@ -118,7 +119,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="admin-app">
         <aside className="admin-sidebar" aria-label="เมนู Admin">
           <div className="admin-sidebar-brand">AOT Admin</div>
-          <nav className="admin-nav">
+          <button
+            type="button"
+            className="admin-menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="admin-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? "ปิดเมนู" : "เมนู"}
+          </button>
+          <nav id="admin-nav" className="admin-nav" data-open={menuOpen} onClick={() => setMenuOpen(false)}>
             {ops.map((item) => (
               <Link
                 key={item.href}
@@ -140,6 +150,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 {item.label}
               </Link>
             ))}
+            <div className="admin-nav-account">
+              <span>
+                {me.role} · {me.email}
+              </span>
+              <button type="button" onClick={logout}>
+                ออกจากระบบ
+              </button>
+            </div>
           </nav>
         </aside>
         <div className="admin-main-column">

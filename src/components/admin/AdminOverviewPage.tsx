@@ -110,9 +110,9 @@ export function AdminOverviewPage() {
                   ) : (
                     data.stockBySku.map((sku) => (
                       <tr key={sku.code} data-static="true">
-                        <td>{sku.code}</td>
-                        <td>{sku.nameTh}</td>
-                        <td className="admin-num">{sku.remainingStock}</td>
+                        <td data-label="SKU">{sku.code}</td>
+                        <td data-label="ชื่อ">{sku.nameTh}</td>
+                        <td className="admin-num" data-label="คงเหลือ">{sku.remainingStock}</td>
                       </tr>
                     ))
                   )}

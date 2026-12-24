@@ -126,15 +126,15 @@ export function AdminRewardsPage() {
               ) : (
                 data.issuances.map((row) => (
                   <tr key={row.id} data-static="true">
-                    <td>
+                    <td data-label="SKU">
                       {row.skuCode} · {row.skuNameTh}
                     </td>
-                    <td>{row.participantId}</td>
-                    <td>{row.claimId}</td>
-                    <td>
+                    <td data-label="Participant">{row.participantId}</td>
+                    <td data-label="Claim">{row.claimId}</td>
+                    <td data-label="status">
                       <AdminStatusPill status={row.status} />
                     </td>
-                    <td>
+                    <td className="admin-cell-action">
                       {row.status === "awarded" && can(me.role, "markRewardRedeemed") ? (
                         <button type="button" className="admin-btn admin-btn-ghost" onClick={() => setRedeemTarget(row)}>
                           ทำเครื่องหมาย redeemed
@@ -171,11 +171,11 @@ export function AdminRewardsPage() {
               ) : (
                 data.stock.map((row) => (
                   <tr key={row.code} data-static="true">
-                    <td>{row.code}</td>
-                    <td>{row.nameTh}</td>
-                    <td>{row.remainingStock}</td>
-                    <td>{row.totalStock}</td>
-                    <td>{row.winProbabilityPercent}</td>
+                    <td data-label="SKU">{row.code}</td>
+                    <td data-label="ชื่อ">{row.nameTh}</td>
+                    <td data-label="คงเหลือ">{row.remainingStock}</td>
+                    <td data-label="ทั้งหมด">{row.totalStock}</td>
+                    <td data-label="โอกาส (%)">{row.winProbabilityPercent}</td>
                   </tr>
                 ))
               )}
@@ -379,13 +379,13 @@ export function AdminAuditPage() {
             ) : null}
             {data?.items.map((row) => (
               <tr key={row.id} data-static="true">
-                <td>{new Date(row.createdAt).toLocaleString("th-TH")}</td>
-                <td>{row.actorAdminUserId}</td>
-                <td>{row.action}</td>
-                <td>
+                <td data-label="เวลา">{new Date(row.createdAt).toLocaleString("th-TH")}</td>
+                <td data-label="ผู้ทำรายการ">{row.actorAdminUserId}</td>
+                <td data-label="action">{row.action}</td>
+                <td data-label="subject">
                   {row.subjectType} {row.subjectId}
                 </td>
-                <td>{row.reason || "—"}</td>
+                <td data-label="เหตุผล">{row.reason || "—"}</td>
               </tr>
             ))}
           </tbody>
@@ -495,10 +495,10 @@ export function AdminUsersPage() {
               const lastAdmin = row.role === "Admin" && adminCount <= 1;
               return (
                 <tr key={row.id} data-static="true">
-                  <td>{row.email}</td>
-                  <td>{row.role}</td>
-                  <td>{new Date(row.createdAt).toLocaleString("th-TH")}</td>
-                  <td>
+                  <td data-label="อีเมล">{row.email}</td>
+                  <td data-label="role">{row.role}</td>
+                  <td data-label="สร้างเมื่อ">{new Date(row.createdAt).toLocaleString("th-TH")}</td>
+                  <td className="admin-cell-action">
                     <select
                       className="admin-select"
                       value={row.role}

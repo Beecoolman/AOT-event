@@ -175,14 +175,14 @@ export function AdminClaimsPage() {
             ) : null}
             {data?.items.map((claim) => (
               <tr key={claim.id} onClick={() => router.push(`/admin/claims/${claim.id}`)}>
-                <td>{claim.id}</td>
-                <td>{claim.participantId}</td>
-                <td>
+                <td data-label="Claim ID">{claim.id}</td>
+                <td data-label="Participant ID">{claim.participantId}</td>
+                <td data-label="Claim Status">
                   <AdminStatusPill status={claim.status} />
                 </td>
-                <td>{claim.merchant}</td>
-                <td>{(claim.amountSatang / 100).toLocaleString("th-TH", { minimumFractionDigits: 2 })}</td>
-                <td>{new Date(claim.createdAt).toLocaleString("th-TH")}</td>
+                <td data-label="ร้านค้า">{claim.merchant}</td>
+                <td data-label="ยอด (บาท)">{(claim.amountSatang / 100).toLocaleString("th-TH", { minimumFractionDigits: 2 })}</td>
+                <td data-label="ส่งเมื่อ">{new Date(claim.createdAt).toLocaleString("th-TH")}</td>
               </tr>
             ))}
           </tbody>

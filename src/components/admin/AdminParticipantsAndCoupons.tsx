@@ -87,7 +87,7 @@ export function AdminParticipantsPage() {
         <section className="admin-contact" aria-label={`ข้อมูลติดต่อ ${exact.id}`}>
           <strong className="admin-contact__id">{exact.id}</strong>
           <span className="admin-contact__name">
-            {exact.firstName} {exact.lastName} · {exact.country}
+            {exact.firstName} {exact.lastName}&nbsp;· {exact.country}
           </span>
           <a href={`tel:${exact.mobile}`}>{exact.mobile}</a>
           <a href={`mailto:${exact.email}`}>{exact.email}</a>
@@ -123,15 +123,15 @@ export function AdminParticipantsPage() {
             ) : null}
             {data?.items.map((row) => (
               <tr key={row.id} onClick={() => setSelected(row)}>
-                <td>{row.id}</td>
-                <td>
+                <td data-label="Participant ID">{row.id}</td>
+                <td data-label="ชื่อ">
                   {row.firstName} {row.lastName}
                 </td>
-                <td>{row.email}</td>
-                <td>{row.mobile}</td>
-                <td>{row.country}</td>
-                <td>{row.claimCount}</td>
-                <td>{row.verifiedCount}</td>
+                <td data-label="อีเมล">{row.email}</td>
+                <td data-label="มือถือ">{row.mobile}</td>
+                <td data-label="ประเทศ">{row.country}</td>
+                <td data-label="Claim">{row.claimCount}</td>
+                <td data-label="verified">{row.verifiedCount}</td>
               </tr>
             ))}
           </tbody>
@@ -157,7 +157,7 @@ export function AdminParticipantsPage() {
             <br />
             {selected.firstName} {selected.lastName}
             <br />
-            {selected.email} · {selected.mobile} · {selected.country}
+            {selected.email}&nbsp;· {selected.mobile}&nbsp;· {selected.country}
             <br />
             Claim ทั้งหมด {selected.claimCount} (verified {selected.verifiedCount})
           </p>
@@ -309,14 +309,14 @@ export function AdminCouponsPage() {
             ) : null}
             {data?.items.map((row) => (
               <tr key={row.id} data-static="true">
-                <td>{row.id}</td>
-                <td>{row.qrReference}</td>
-                <td>{row.participantId}</td>
-                <td>{row.claimId}</td>
-                <td>
+                <td data-label="Coupon">{row.id}</td>
+                <td data-label="QR ref">{row.qrReference}</td>
+                <td data-label="Participant">{row.participantId}</td>
+                <td data-label="Claim">{row.claimId}</td>
+                <td data-label="status">
                   <AdminStatusPill status={row.status} />
                 </td>
-                <td>
+                <td className="admin-cell-action">
                   {row.status === "valid" ? (
                     <button type="button" className="admin-btn admin-btn-ghost" onClick={() => setMarkTarget(row)}>
                       ทำเครื่องหมายว่า used

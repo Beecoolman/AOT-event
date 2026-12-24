@@ -180,7 +180,7 @@ export function CampaignRules() {
         <RuleSection number="01" title="ระยะเวลากิจกรรม" open>
           <BulletList items={[
             "ระยะเวลาร่วมรายการ: –",
-            "เวลาร่วมกิจกรรม ณ จุดบริการ: 08.00–18.00 น.",
+            "เวลาร่วมกิจกรรม ณ จุดบริการ: 08.00\u2060–\u206018.00\u00a0น.",
             "วันจับรางวัล: –",
             "วันมอบรางวัล: –",
             "สถานที่จับและมอบรางวัล: ตามที่ AOT กำหนด",
@@ -198,12 +198,12 @@ export function CampaignRules() {
             <table>
               <thead><tr><th>หมวดสินค้าและบริการ</th><th>ยอดขั้นต่ำต่อใบเสร็จหรือรายการ</th><th>สิทธิ์ที่ได้รับ</th></tr></thead>
               <tbody>
-                <tr><td>Shopping / Duty Free</td><td>ครบ 5,000 บาทขึ้นไป</td><td>Instant Win 1 ครั้ง และ Lucky Draw 1 สิทธิ์</td></tr>
-                <tr><td>Dining</td><td>ครบ 1,000 บาทขึ้นไป</td><td>Instant Win 1 ครั้ง และ Lucky Draw 1 สิทธิ์</td></tr>
-                <tr><td>Money Exchange</td><td>แลกเงินครบ 20,000 บาท</td><td>Instant Win 1 ครั้ง และ Lucky Draw 1 สิทธิ์</td></tr>
-                <tr><td>Car Rental</td><td>ครบ 2,000 บาทขึ้นไป</td><td>Instant Win 1 ครั้ง และ Lucky Draw 1 สิทธิ์</td></tr>
-                <tr><td>Lounge Services</td><td>ครบ 1,000 บาทขึ้นไป</td><td>Instant Win 1 ครั้ง และ Lucky Draw 1 สิทธิ์</td></tr>
-                <tr><td>Medical Services</td><td>ครบ 1,000 บาทขึ้นไป</td><td>Instant Win 1 ครั้ง และ Lucky Draw 1 สิทธิ์</td></tr>
+                <tr><td>Shopping / Duty Free</td><td data-label="ยอดขั้นต่ำ">ครบ 5,000 บาทขึ้นไป</td><td data-label="สิทธิ์ที่ได้รับ">Instant Win 1 ครั้ง และ Lucky Draw 1 สิทธิ์</td></tr>
+                <tr><td>Dining</td><td data-label="ยอดขั้นต่ำ">ครบ 1,000 บาทขึ้นไป</td><td data-label="สิทธิ์ที่ได้รับ">Instant Win 1 ครั้ง และ Lucky Draw 1 สิทธิ์</td></tr>
+                <tr><td>Money Exchange</td><td data-label="ยอดขั้นต่ำ">แลกเงินครบ 20,000 บาท</td><td data-label="สิทธิ์ที่ได้รับ">Instant Win 1 ครั้ง และ Lucky Draw 1 สิทธิ์</td></tr>
+                <tr><td>Car Rental</td><td data-label="ยอดขั้นต่ำ">ครบ 2,000 บาทขึ้นไป</td><td data-label="สิทธิ์ที่ได้รับ">Instant Win 1 ครั้ง และ Lucky Draw 1 สิทธิ์</td></tr>
+                <tr><td>Lounge Services</td><td data-label="ยอดขั้นต่ำ">ครบ 1,000 บาทขึ้นไป</td><td data-label="สิทธิ์ที่ได้รับ">Instant Win 1 ครั้ง และ Lucky Draw 1 สิทธิ์</td></tr>
+                <tr><td>Medical Services</td><td data-label="ยอดขั้นต่ำ">ครบ 1,000 บาทขึ้นไป</td><td data-label="สิทธิ์ที่ได้รับ">Instant Win 1 ครั้ง และ Lucky Draw 1 สิทธิ์</td></tr>
               </tbody>
             </table>
           </div>
