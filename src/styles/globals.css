@@ -197,7 +197,7 @@ input:focus, select:focus { border-color: var(--sky); outline-color: var(--sky);
 .rules-closing strong { color: var(--gold-light); font-size: 23px; }
 .rules-closing span { font-family: var(--font-campaign); color: var(--sky-soft); font-size: 12px; letter-spacing: .12em; }
 footer { min-height: 140px; background: var(--navy-deep); color: var(--white); padding: 30px clamp(24px, 6vw, 96px); display: flex; justify-content: space-between; align-items: center; gap: 28px; border-top: 1px solid rgba(127,205,255,.24); }
-.footer-logos { display: flex; align-items: center; gap: 26px; }
+.footer-logos { display: flex; flex-shrink: 0; align-items: center; gap: 26px; }
 .footer-aot-logo { width: min(250px, 26vw); max-height: 54px; object-fit: contain; }
 .footer-campaign-logo { width: 100px; height: 76px; object-fit: contain; }
 .footer-copy { display: grid; gap: 6px; text-align: right; }

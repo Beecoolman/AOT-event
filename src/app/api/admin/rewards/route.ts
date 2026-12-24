@@ -4,7 +4,8 @@ import { getCampaignDeps } from "@/services/deps";
 import { getPrisma } from "@/repositories/prisma";
 
 export async function GET(request: Request) {
-  const auth = await requireAdminSession(request, getCampaignDeps());
+  const deps = getCampaignDeps();
+  const auth = await requireAdminSession(request, deps);
   if (!auth.ok) return Response.json({ error: auth.error }, { status: auth.status });
   if (!can(auth.adminUser.role, "viewOps")) {
     return Response.json({ error: "Forbidden." }, { status: 403 });
@@ -28,20 +29,14 @@ export async function GET(request: Request) {
         winProbabilityPercent: true,
       },
     }),
-    prisma.campaignConfig.findUnique({ where: { id: "default" } }),
+    deps.campaignConfig.getOrCreateDefault(),
   ]);
 
-  const config = cfg
-    ? {
-        maxInstantRewardsPerParticipant: cfg.maxInstantRewardsPerParticipant,
-        noWinProbabilityPercent: cfg.noWinProbabilityPercent,
-        rightsPerVerifiedClaim: cfg.rightsPerVerifiedClaim,
-      }
-    : {
-        maxInstantRewardsPerParticipant: 1,
-        noWinProbabilityPercent: 100,
-        rightsPerVerifiedClaim: 1,
-      };
+  const config = {
+    maxInstantRewardsPerParticipant: cfg.maxInstantRewardsPerParticipant,
+    noWinProbabilityPercent: cfg.noWinProbabilityPercent,
+    rightsPerVerifiedClaim: cfg.rightsPerVerifiedClaim,
+  };
 
   return Response.json({
     issuances: issuances.map((row) => ({

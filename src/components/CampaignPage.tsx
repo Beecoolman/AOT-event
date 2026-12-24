@@ -7,7 +7,7 @@ import { campaignCopy, LANGUAGES, type Language } from "@/i18n/campaign";
 import { CampaignRules } from "./CampaignRules";
 import { prepareReceipt } from "@/lib/prepare-receipt";
 
-type RegistrationResult = { participantId: string; message: string };
+type RegistrationResult = { participantId: string; message: string; emailSent: boolean };
 type ClaimResult = { claimId: string; status: string; message: string };
 type StatusResult = {
   participantId: string;
@@ -73,7 +73,8 @@ export function CampaignPage() {
     event.preventDefault();
     setBusy("claim");
     setError("");
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     if (registration?.participantId && !formData.get("participantId")) {
       formData.set("participantId", registration.participantId);
     }
@@ -84,7 +85,7 @@ export function CampaignPage() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Submission failed");
       setClaim(data);
-      event.currentTarget.reset();
+      form.reset();
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Please try again");
     } finally {
@@ -239,7 +240,7 @@ export function CampaignPage() {
           </div>
           <label className="consent"><input name="consent" type="checkbox" value="accepted" required /><span>{t.accept}</span></label>
           <button className="button button-coral button-block" disabled={busy === "register"}>{busy === "register" ? "…" : t.submitRegister}</button>
-          {registration && <div className="success" role="status"><span>{t.registered}</span><strong>{registration.participantId}</strong><small>{t.saveId}</small></div>}
+          {registration && <div className="success" role="status"><span>{t.registered}</span><strong>{registration.participantId}</strong><small>{t.saveId}</small>{registration.emailSent && <small>{t.emailSent}</small>}</div>}
         </form>
       </section>
 

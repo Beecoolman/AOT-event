@@ -13,6 +13,7 @@
     "start": "next start",
     "lint": "eslint . --ignore-pattern .next",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "email:test": "node --env-file=.env --experimental-strip-types scripts/send-test-email.ts",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",

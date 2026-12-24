@@ -1,5 +1,7 @@
 import { getCampaignDeps } from "@/services/deps";
+import { createPostmarkMailer } from "@/repositories/postmark-mailer";
 import { registerParticipant } from "@/services/register-participant";
+import { sendParticipantId } from "@/services/send-participant-id";
 
 export async function POST(request: Request) {
   try {
@@ -31,10 +33,13 @@ export async function POST(request: Request) {
       return Response.json({ error: result.error, code: result.code }, { status: result.status });
     }
 
+    const emailSent = await sendParticipantId(result.participant, createPostmarkMailer());
+
     return Response.json(
       {
         participantId: result.participant.id,
         message: result.message,
+        emailSent,
       },
       { status: 201 },
     );
