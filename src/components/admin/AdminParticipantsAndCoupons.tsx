@@ -17,11 +17,12 @@ type ParticipantRow = {
   lastName: string;
   email: string;
   mobile: string;
+  country: string;
   claimCount: number;
   verifiedCount: number;
 };
 
-type ParticipantsResponse = { items: ParticipantRow[] };
+type ParticipantsResponse = { items: ParticipantRow[]; total: number; exactId: string | null };
 
 export function AdminParticipantsPage() {
   const [q, setQ] = useState("");
@@ -33,6 +34,11 @@ export function AdminParticipantsPage() {
     return `/api/admin/participants${qs ? `?${qs}` : ""}`;
   }, [q]);
   const { data, error, loading, updatedAt, reload } = useAdminSWR<ParticipantsResponse>(query);
+
+  const exact =
+    data?.exactId && data.exactId === q.trim().toUpperCase()
+      ? data.items.find((row) => row.id === data.exactId)
+      : undefined;
 
   return (
     <>
@@ -72,10 +78,21 @@ export function AdminParticipantsPage() {
         ) : null}
         {data ? (
           <span className="admin-toolbar__meta">
-            <strong>{data.items.length.toLocaleString("th-TH")}</strong> คน
+            <strong>{data.total.toLocaleString("th-TH")}</strong> คน
+            {data.total > data.items.length ? ` (แสดง ${data.items.length.toLocaleString("th-TH")} คน)` : null}
           </span>
         ) : null}
       </AdminFilterBar>
+      {exact ? (
+        <section className="admin-contact" aria-label={`ข้อมูลติดต่อ ${exact.id}`}>
+          <strong className="admin-contact__id">{exact.id}</strong>
+          <span className="admin-contact__name">
+            {exact.firstName} {exact.lastName} · {exact.country}
+          </span>
+          <a href={`tel:${exact.mobile}`}>{exact.mobile}</a>
+          <a href={`mailto:${exact.email}`}>{exact.email}</a>
+        </section>
+      ) : null}
       <div className="admin-table-wrap">
         <table className="admin-table">
           <thead>
@@ -84,6 +101,7 @@ export function AdminParticipantsPage() {
               <th>ชื่อ</th>
               <th>อีเมล</th>
               <th>มือถือ</th>
+              <th>ประเทศ</th>
               <th>Claim</th>
               <th>verified</th>
             </tr>
@@ -91,15 +109,15 @@ export function AdminParticipantsPage() {
           <tbody>
             {loading && !data ? (
               <tr data-static="true">
-                <td colSpan={6}>
+                <td colSpan={7}>
                   <div className="admin-skeleton" style={{ width: "50%" }} />
                 </td>
               </tr>
             ) : null}
             {data && data.items.length === 0 ? (
               <tr data-static="true">
-                <td colSpan={6} className="admin-empty">
-                  ยังไม่มีผู้เข้าร่วม
+                <td colSpan={7} className="admin-empty">
+                  {q ? "ไม่พบผู้เข้าร่วมที่ค้นหา" : "ยังไม่มีผู้เข้าร่วม"}
                 </td>
               </tr>
             ) : null}
@@ -111,6 +129,7 @@ export function AdminParticipantsPage() {
                 </td>
                 <td>{row.email}</td>
                 <td>{row.mobile}</td>
+                <td>{row.country}</td>
                 <td>{row.claimCount}</td>
                 <td>{row.verifiedCount}</td>
               </tr>
@@ -138,7 +157,7 @@ export function AdminParticipantsPage() {
             <br />
             {selected.firstName} {selected.lastName}
             <br />
-            {selected.email} · {selected.mobile}
+            {selected.email} · {selected.mobile} · {selected.country}
             <br />
             Claim ทั้งหมด {selected.claimCount} (verified {selected.verifiedCount})
           </p>

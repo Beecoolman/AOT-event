@@ -13,7 +13,7 @@ A person who has registered to take part in the Campaign. Within one Campaign, b
 _Avoid_: User, customer, account
 
 **Participant ID**:
-The public reference code issued after registration and reused for receipt submission and status checks.
+The public reference code issued after registration, in registration order: two letters plus two digits (`AA01` … `AA99`, `AB01` …). Reused for receipt submission and status checks, and hand-written on paper Lucky Draw coupons.
 _Avoid_: User ID, registration number
 
 **Claim**:

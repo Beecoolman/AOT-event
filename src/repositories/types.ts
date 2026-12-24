@@ -1,7 +1,7 @@
 import type { Claim, ClaimStatus, Participant, ReceiptIdentity } from "../domain/types.ts";
 
+/** The repository issues the Participant ID (ADR-0019). */
 export type CreateParticipantInput = Omit<Participant, "id" | "createdAt" | "consentedAt"> & {
-  id: string;
   consentedAt: Date;
   createdAt: Date;
 };

@@ -1,4 +1,8 @@
-export type Language = "th" | "en";
+export type Language = "th" | "en" | "zh";
+
+export function toLanguage(value: unknown): Language {
+  return value === "en" || value === "zh" ? value : "th";
+}
 
 export type ClaimStatus = "pending" | "verified" | "rejected";
 

@@ -170,19 +170,19 @@ export function CampaignRules() {
       </div>
 
       <div className="rule-highlights" aria-label="ข้อมูลสำคัญของกิจกรรม">
-        <div><span>ระยะเวลาร่วมรายการ</span><strong>24 ส.ค.–24 ก.ย. 2569</strong></div>
+        <div><span>ระยะเวลาร่วมรายการ</span><strong>–</strong></div>
         <div><span>เวลาจุดบริการ</span><strong>08.00–18.00 น.</strong></div>
-        <div><span>วันจับรางวัล</span><strong>25 ก.ย. 2569</strong></div>
-        <div><span>วันมอบรางวัล</span><strong>28 ก.ย. 2569</strong></div>
+        <div><span>วันจับรางวัล</span><strong>–</strong></div>
+        <div><span>วันมอบรางวัล</span><strong>–</strong></div>
       </div>
 
       <div className="rules-accordion-list">
         <RuleSection number="01" title="ระยะเวลากิจกรรม" open>
           <BulletList items={[
-            "ระยะเวลาร่วมรายการ: วันที่ 24 สิงหาคม–24 กันยายน 2569",
+            "ระยะเวลาร่วมรายการ: –",
             "เวลาร่วมกิจกรรม ณ จุดบริการ: 08.00–18.00 น.",
-            "วันจับรางวัล: วันที่ 25 กันยายน 2569",
-            "วันมอบรางวัล: วันที่ 28 กันยายน 2569",
+            "วันจับรางวัล: –",
+            "วันมอบรางวัล: –",
             "สถานที่จับและมอบรางวัล: ตามที่ AOT กำหนด",
           ]} />
           <p className="rule-note">วัน เวลา และสถานที่อาจเปลี่ยนแปลงได้ตามประกาศของ AOT โดยจะแจ้งให้ทราบผ่านช่องทางประชาสัมพันธ์อย่างเป็นทางการ</p>
@@ -224,7 +224,7 @@ export function CampaignRules() {
             <article><span>4</span><div><h3>ลงทะเบียน</h3><p>กรอกข้อมูลที่จำเป็นผ่านระบบลงทะเบียน ณ จุดกิจกรรม และยืนยันการยอมรับกติกาและประกาศความเป็นส่วนตัว</p></div></article>
             <article><span>5</span><div><h3>เล่น Instant Win</h3><p>ใช้สิทธิ์เล่นเกม Instant Win ผ่านจอ Touch Screen จำนวน 1 ครั้ง เพื่อลุ้นรับของรางวัลทันที</p></div></article>
             <article><span>6</span><div><h3>รับคูปอง Lucky Draw</h3><p>รับคูปองที่มีหมายเลขประจำคูปองและ QR Code กรอกข้อมูลให้ครบถ้วนและอ่านได้ชัดเจน</p></div></article>
-            <article><span>7</span><div><h3>หย่อนคูปอง</h3><p>นำคูปองไปหย่อนในกล่องรับชิ้นส่วน ณ จุดที่ AOT กำหนดภายในท่าอากาศยานสุวรรณภูมิ รวม 20 จุด ภายในเวลาปิดกิจกรรมของวันที่ 24 กันยายน 2569</p></div></article>
+            <article><span>7</span><div><h3>หย่อนคูปอง</h3><p>นำคูปองไปหย่อนในกล่องรับชิ้นส่วน ณ จุดที่ AOT กำหนดภายในท่าอากาศยานสุวรรณภูมิ รวม 20 จุด ภายในเวลาปิดกิจกรรมของวันสุดท้าย</p></div></article>
           </div>
         </RuleSection>
 

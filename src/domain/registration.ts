@@ -1,6 +1,6 @@
 import { toE164Mobile } from "./mobile.ts";
 import { normalizeEmail, text } from "./text.ts";
-import type { DomainResult, Language, RegistrationFields } from "./types.ts";
+import { toLanguage, type DomainResult, type RegistrationFields } from "./types.ts";
 
 export type RegistrationInput = {
   firstName: unknown;
@@ -19,7 +19,7 @@ export function parseRegistrationInput(input: RegistrationInput): DomainResult<R
   const email = normalizeEmail(input.email);
   const mobile = toE164Mobile(input.callingCode, input.mobile);
   const country = text(input.country, 80);
-  const language: Language = input.language === "en" ? "en" : "th";
+  const language = toLanguage(input.language);
 
   if (!firstName || !lastName || !email.includes("@") || !mobile || !country || input.consent !== "accepted") {
     return {

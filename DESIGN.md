@@ -12,37 +12,37 @@ colors:
   error-toast: "#8d2f21"
 typography:
   display:
-    fontFamily: "Avenir Next, Montserrat, Arial, sans-serif"
+    fontFamily: "Kanit, PingFang SC, Microsoft YaHei, Tahoma, Arial, sans-serif"
     fontSize: "clamp(58px, 6.3vw, 104px)"
     fontWeight: 700
     lineHeight: 0.88
     letterSpacing: "-0.06em"
   headline:
-    fontFamily: "Prompt, Tahoma, Arial, sans-serif"
+    fontFamily: "Kanit, PingFang SC, Microsoft YaHei, Tahoma, Arial, sans-serif"
     fontSize: "clamp(36px, 4.6vw, 68px)"
     fontWeight: 600
     lineHeight: 1.16
     letterSpacing: "-0.035em"
   title:
-    fontFamily: "Prompt, Tahoma, Arial, sans-serif"
+    fontFamily: "Kanit, PingFang SC, Microsoft YaHei, Tahoma, Arial, sans-serif"
     fontSize: "20px"
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "normal"
   body:
-    fontFamily: "Prompt, Tahoma, Arial, sans-serif"
+    fontFamily: "Kanit, PingFang SC, Microsoft YaHei, Tahoma, Arial, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.75
     letterSpacing: "normal"
   body-en:
-    fontFamily: "Avenir Next, Montserrat, Arial, sans-serif"
+    fontFamily: "Kanit, PingFang SC, Microsoft YaHei, Tahoma, Arial, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.75
     letterSpacing: "normal"
   label:
-    fontFamily: "Avenir Next, Montserrat, Arial, sans-serif"
+    fontFamily: "Kanit, PingFang SC, Microsoft YaHei, Tahoma, Arial, sans-serif"
     fontSize: "12px"
     fontWeight: 800
     lineHeight: 1.2
@@ -116,7 +116,7 @@ The system explicitly rejects generic SaaS landings, flash-sale coupon aesthetic
 **Key Characteristics:**
 - Full-bleed hero with brand lockup first; forms never compete in the first viewport
 - Committed navy + full palette (sky signal, anniversary gold) used with clear roles
-- Bilingual type: Prompt for Thai body, Montserrat / Avenir Next for English display and labels
+- One typeface: Kanit (loopless Thai + Latin) everywhere; Chinese falls back to the device font
 - Hybrid elevation: flat tonal sections by default; shadows only on interactive surfaces
 - Confident, tactile CTAs (gold fill, slight lift on hover)
 
@@ -146,11 +146,7 @@ A cool institutional palette: deep apron navy as the brand field, terminal mist 
 
 ## 3. Typography
 
-**Display Font:** Avenir Next / Montserrat (with Arial fallback) — English campaign voice  
-**Body Font:** Prompt (with Tahoma, Arial) — Thai default; English body switches to Montserrat via `html[lang="en"]`  
-**Label Font:** Montserrat / Avenir Next — uppercase tracked kickers and step labels
-
-**Character:** Geometric English display for campaign punch; humanist Prompt for readable Thai participation copy. Pairing is language-led, not decorative.
+**Font:** Kanit for display, body and labels in Thai and English. It has no Chinese glyphs, so Chinese uses PingFang SC / Microsoft YaHei / Noto Sans SC from the device.
 
 ### Hierarchy
 - **Display** (700, `clamp(58px, 6.3vw, 104px)`, line-height 0.88, letter-spacing -0.06em): Hero campaign title only (`THE WONDER` / `IN MOTION`). Gold span for the secondary line.
@@ -160,7 +156,7 @@ A cool institutional palette: deep apron navy as the brand field, terminal mist 
 - **Label** (800, 12–13px, letter-spacing 0.12–0.17em, uppercase): Eyebrows, section kickers, prize-band labels, accordion indexes. One deliberate kicker system—not a new eyebrow inventing itself on every block.
 
 ### Named Rules
-**The Language Stack Rule.** Thai surfaces default to Prompt; English display/labels use Montserrat / Avenir Next. Do not swap stacks for “variety.”
+**The One Typeface Rule.** Every language uses the same Kanit stack; hierarchy comes from size and weight, not a second family.
 
 **The Display Restraint Rule.** Display scale is hero-only. Section headlines use the headline clamp—never promote every H2 to display size.
 
@@ -222,7 +218,7 @@ Full-bleed campaign photography, dual navy gradients for legibility, brand logo 
 - **Do** keep gold on CTAs and prize moments (The Gold Rarity Rule).
 - **Do** alternate navy-drenched and mist sections so participation zones feel like distinct rooms.
 - **Do** use sky for focus, kickers, and wayfinding accents—not as a large wash.
-- **Do** honor bilingual stacks (Prompt ↔ Montserrat) and `prefers-reduced-motion`.
+- **Do** use the single Kanit stack for every language and honor `prefers-reduced-motion`.
 - **Do** use cards only as interaction containers (forms); prefer bordered grids for steps and status metrics.
 
 ### Don't:

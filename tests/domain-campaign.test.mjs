@@ -5,6 +5,8 @@ import {
   parseClaimInput,
   rightsForReviewedClaim,
   isCampaignPurchaseDate,
+  formatParticipantId,
+  MAX_PARTICIPANT_NUMBER,
 } from "../src/domain/campaign.ts";
 
 test("parseRegistrationInput accepts a complete registration", () => {
@@ -76,7 +78,7 @@ test("parseClaimInput builds a pending claim draft with Receipt Identity fields"
     type: "image/jpeg",
   });
   const result = parseClaimInput({
-    participantId: "wim-69-abcdefgh",
+    participantId: "aa01",
     merchant: "Demo Shop",
     receiptNo: "R-100",
     purchaseDate: "2026-08-29",
@@ -86,7 +88,7 @@ test("parseClaimInput builds a pending claim draft with Receipt Identity fields"
 
   assert.equal(result.ok, true);
   if (!result.ok) return;
-  assert.equal(result.value.participantId, "WIM-69-ABCDEFGH");
+  assert.equal(result.value.participantId, "AA01");
   assert.equal(result.value.merchant, "Demo Shop");
   assert.equal(result.value.receiptNo, "R-100");
   assert.equal(result.value.purchaseDate, "2026-08-29");
@@ -101,7 +103,7 @@ test("parseClaimInput accepts purchase dates outside the Campaign window for now
     type: "image/jpeg",
   });
   const result = parseClaimInput({
-    participantId: "WIM-69-ABCDEFGH",
+    participantId: "AA01",
     merchant: "Demo Shop",
     receiptNo: "R-100",
     purchaseDate: "2026-08-20",
@@ -119,7 +121,7 @@ test("parseClaimInput rejects invalid purchase date format", () => {
     type: "image/jpeg",
   });
   const result = parseClaimInput({
-    participantId: "WIM-69-ABCDEFGH",
+    participantId: "AA01",
     merchant: "Demo Shop",
     receiptNo: "R-100",
     purchaseDate: "29/08/2026",
@@ -173,4 +175,32 @@ test("drawInstantWin respects probability table and no-win bucket", async () => 
   assert.equal(drawInstantWin(skus, 50, 0), "SKU-1");
   assert.equal(drawInstantWin(skus, 50, 0.49), "SKU-1");
   assert.equal(drawInstantWin(skus, 50, 0.5), null);
+});
+
+test("formatParticipantId counts AA01 to AA99, then AB01, up to ZZ99", () => {
+  assert.equal(formatParticipantId(1), "AA01");
+  assert.equal(formatParticipantId(99), "AA99");
+  assert.equal(formatParticipantId(100), "AB01");
+  assert.equal(formatParticipantId(26 * 99), "AZ99");
+  assert.equal(formatParticipantId(26 * 99 + 1), "BA01");
+  assert.equal(formatParticipantId(MAX_PARTICIPANT_NUMBER), "ZZ99");
+  assert.throws(() => formatParticipantId(0), RangeError);
+  assert.throws(() => formatParticipantId(MAX_PARTICIPANT_NUMBER + 1), RangeError);
+});
+
+test("parseRegistrationInput keeps Chinese as the Participant language", () => {
+  const input = {
+    firstName: "伟",
+    lastName: "王",
+    email: "wang@example.com",
+    callingCode: "+86",
+    mobile: "13812345678",
+    country: "China",
+    language: "zh",
+    consent: "accepted",
+  };
+  const zh = parseRegistrationInput(input);
+  assert.equal(zh.ok && zh.value.language, "zh");
+  const unknown = parseRegistrationInput({ ...input, language: "xx" });
+  assert.equal(unknown.ok && unknown.value.language, "th");
 });

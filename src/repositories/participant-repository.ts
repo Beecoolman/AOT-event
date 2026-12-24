@@ -1,6 +1,9 @@
-import type { Participant } from "../domain/types.ts";
+import { formatParticipantId } from "../domain/participant-id.ts";
+import { toLanguage, type Participant } from "../domain/types.ts";
 import { getPrisma } from "./prisma.ts";
 import type { CreateParticipantInput, ParticipantRepository } from "./types.ts";
+
+const COUNTER_ID = "PARTICIPANT";
 
 function mapParticipant(row: {
   id: string;
@@ -20,7 +23,7 @@ function mapParticipant(row: {
     email: row.email,
     mobile: row.mobile,
     country: row.country,
-    language: row.language === "en" ? "en" : "th",
+    language: toLanguage(row.language),
     consentedAt: row.consentedAt.toISOString(),
     createdAt: row.createdAt.toISOString(),
   };
@@ -42,19 +45,20 @@ export function createPrismaParticipantRepository(): ParticipantRepository {
       return row ? mapParticipant(row) : null;
     },
     async create(input: CreateParticipantInput) {
-      const row = await prisma.participant.create({
-        data: {
-          id: input.id,
-          email: input.email,
-          firstName: input.firstName,
-          lastName: input.lastName,
-          mobile: input.mobile,
-          country: input.country,
-          language: input.language,
-          consentedAt: input.consentedAt,
-          createdAt: input.createdAt,
+      // The counter row lock serialises concurrent registrations; a failed insert rolls the number back.
+      const row = await prisma.$transaction(
+        async (tx) => {
+          const counter = await tx.participantCounter.upsert({
+            where: { id: COUNTER_ID },
+            update: { lastNumber: { increment: 1 } },
+            create: { id: COUNTER_ID, lastNumber: 1 },
+          });
+          return tx.participant.create({
+            data: { ...input, id: formatParticipantId(counter.lastNumber) },
+          });
         },
-      });
+        { maxWait: 10_000, timeout: 10_000 },
+      );
       return mapParticipant(row);
     },
   };

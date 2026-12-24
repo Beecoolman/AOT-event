@@ -22,6 +22,7 @@ export type {
 } from "./types.ts";
 export { toParticipantStatus } from "./types.ts";
 export { makeId, normalizeEmail, text } from "./text.ts";
+export { formatParticipantId, MAX_PARTICIPANT_NUMBER } from "./participant-id.ts";
 export { isCampaignPurchaseDate } from "./dates.ts";
 export { rightsForReviewedClaim } from "./rights.ts";
 export { newLuckyDrawCouponIdentity } from "./coupon.ts";

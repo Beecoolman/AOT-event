@@ -23,6 +23,12 @@ model Participant {
   issuances   InstantRewardIssuance[]
 }
 
+/// Single row holding the last issued Participant number (ADR-0019).
+model ParticipantCounter {
+  id         String @id
+  lastNumber Int
+}
+
 model Claim {
   id                 String      @id
   participantId      String

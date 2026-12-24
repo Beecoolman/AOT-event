@@ -142,6 +142,7 @@ test("registerParticipant persists a Participant and rejects duplicate email", a
   assert.equal(first.ok, true);
   if (!first.ok) return;
   assert.equal(first.participant.mobile, "+66812345678");
+  assert.equal(first.participant.id, "AA01");
 
   const duplicate = await registerParticipant(
     {
@@ -798,7 +799,7 @@ test("parseClaimInput still sets rightsAwarded to zero for pending drafts", asyn
   const { parseClaimInput } = await import("../src/domain/campaign.ts");
   const receipt = new File([new Uint8Array([1])], "receipt.jpg", { type: "image/jpeg" });
   const result = parseClaimInput({
-    participantId: "WIM-69-ABCDEFGH",
+    participantId: "AA01",
     merchant: "Demo Shop",
     receiptNo: "R-1",
     purchaseDate: "2026-08-24",

@@ -6,6 +6,7 @@ import type {
   LuckyDrawCoupon,
   Participant,
 } from "../domain/types.ts";
+import { formatParticipantId } from "../domain/participant-id.ts";
 import type {
   AdminUserRecord,
   AdminUserRepository,
@@ -41,7 +42,7 @@ function receiptExtension(contentType: string) {
   return "jpg";
 }
 
-function serializeParticipant(row: CreateParticipantInput): Participant {
+function serializeParticipant(row: CreateParticipantInput & { id: string }): Participant {
   return {
     id: row.id,
     firstName: row.firstName,
@@ -86,6 +87,7 @@ export function createMemoryParticipantRepository(
   const byId = new Map(seed.map((row) => [row.id, row]));
   const byEmail = new Map(seed.map((row) => [row.email, row]));
   const byMobile = new Map(seed.map((row) => [row.mobile, row]));
+  let lastNumber = 0;
 
   return {
     async findByEmail(email) {
@@ -98,7 +100,7 @@ export function createMemoryParticipantRepository(
       return byId.get(id) ?? null;
     },
     async create(input) {
-      const participant = serializeParticipant(input);
+      const participant = serializeParticipant({ ...input, id: formatParticipantId(++lastNumber) });
       byId.set(participant.id, participant);
       byEmail.set(participant.email, participant);
       byMobile.set(participant.mobile, participant);

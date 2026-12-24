@@ -1,4 +1,4 @@
-import { makeId, parseRegistrationInput, type RegistrationInput } from "../domain/campaign.ts";
+import { parseRegistrationInput, type RegistrationInput } from "../domain/campaign.ts";
 import type { Participant } from "../domain/types.ts";
 import { isUniqueConstraintError } from "../repositories/prisma-errors.ts";
 import type { ParticipantRepository } from "../repositories/types.ts";
@@ -35,7 +35,6 @@ export async function registerParticipant(
   const now = new Date();
   try {
     const participant = await deps.participants.create({
-      id: makeId("WIM-69"),
       ...parsed.value,
       consentedAt: now,
       createdAt: now,

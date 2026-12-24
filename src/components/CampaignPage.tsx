@@ -1,8 +1,8 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { CALLING_CODES } from "@/domain/calling-codes";
-import { campaignCopy, type Language } from "@/i18n/campaign";
+import { countriesFor } from "@/domain/countries";
+import { campaignCopy, LANGUAGES, type Language } from "@/i18n/campaign";
 import { CampaignRules } from "./CampaignRules";
 import { prepareReceipt } from "@/lib/prepare-receipt";
 
@@ -32,10 +32,14 @@ export function CampaignPage() {
   const [status, setStatus] = useState<StatusResult | null>(null);
   const [busy, setBusy] = useState<"register" | "claim" | "status" | null>(null);
   const [error, setError] = useState("");
+  const [country, setCountry] = useState("");
+  const [callingCountry, setCallingCountry] = useState("TH");
   const t = campaignCopy[language];
+  const countries = countriesFor(language);
+  const callingCode = countries.find((entry) => entry.code === callingCountry)?.callingCode;
 
   useEffect(() => {
-    document.documentElement.lang = language;
+    document.documentElement.lang = LANGUAGES.find((entry) => entry.code === language)!.htmlLang;
   }, [language]);
 
   async function submitRegistration(event: FormEvent<HTMLFormElement>) {
@@ -116,10 +120,10 @@ export function CampaignPage() {
           <a href="#rules">{t.navRules}</a>
         </nav>
         <div className="header-actions">
-          <a className="header-rules-link" href="#rules">{language === "th" ? "กติกา" : "Rules"}</a>
-          <button className="language" type="button" onClick={() => setLanguage(language === "th" ? "en" : "th")} aria-label="Switch language">
-            {language === "th" ? "EN" : "ไทย"}
-          </button>
+          <a className="header-rules-link" href="#rules">{t.navRulesShort}</a>
+          <select className="language" value={language} onChange={(event) => setLanguage(event.target.value as Language)} aria-label="Language / ภาษา / 语言">
+            {LANGUAGES.map((entry) => <option key={entry.code} value={entry.code}>{entry.label}</option>)}
+          </select>
           <a className="button button-small" href="#register">{t.register}</a>
         </div>
       </header>
@@ -132,10 +136,6 @@ export function CampaignPage() {
           <h1 className="sr-only">{t.titleA} {t.titleB} — {t.tagline}</h1>
           <img className="campaign-logo" src="/campaign-hero-logo-m1.png" alt="20th Anniversary — THE WONDER IN MOTION — มหัศจรรย์แห่งการเดินทาง — SHOP. SMILE. FIND MORE. ช้อปสนุก สุขคูณสอง" />
           <p className="hero-intro">{t.intro}</p>
-          <div className="event-chip">
-            <strong>{t.date}</strong>
-            <span>{t.airport}</span>
-          </div>
           <div className="hero-actions">
             <a className="button button-coral" href="#register">{t.start}</a>
             <a className="button button-ghost" href="#how">{t.learn}</a>
@@ -175,9 +175,7 @@ export function CampaignPage() {
           <h2>{t.formTitle}</h2>
           <p>{t.formSub}</p>
           <div className="trust-list">
-            <span>● {language === "th" ? "ข้อมูลปลอดภัย" : "Secure data"}</span>
-            <span>● {language === "th" ? "ใช้ได้ทุกสัญชาติ" : "All nationalities"}</span>
-            <span>● {language === "th" ? "ตรวจสอบสถานะได้" : "Trackable status"}</span>
+            {t.trust.map((item) => <span key={item}>● {item}</span>)}
           </div>
         </div>
         <form className="form-card" onSubmit={submitRegistration}>
@@ -186,19 +184,35 @@ export function CampaignPage() {
             <label>{t.firstName}<input name="firstName" autoComplete="given-name" required maxLength={80} /></label>
             <label>{t.lastName}<input name="lastName" autoComplete="family-name" required maxLength={80} /></label>
             <label className="full">{t.email}<input name="email" type="email" autoComplete="email" required maxLength={120} /></label>
-            <label>{t.country}<input name="country" autoComplete="country-name" required maxLength={80} defaultValue={language === "th" ? "Thailand" : ""} /></label>
+            <label>{t.country}
+              <select
+                name="country"
+                autoComplete="country-name"
+                required
+                value={country}
+                onChange={(event) => {
+                  setCountry(event.target.value);
+                  const selected = countries.find((entry) => entry.en === event.target.value);
+                  if (selected) setCallingCountry(selected.code);
+                }}
+              >
+                <option value="" disabled>{t.countryPlaceholder}</option>
+                {countries.map((entry) => <option key={entry.code} value={entry.en}>{entry[language]}</option>)}
+              </select>
+            </label>
             <div className="mobile-field">
               <span className="mobile-group-label">{t.mobile}</span>
               <div className="mobile-fields">
                 <label className="calling-code">
                   {t.callingCode}
-                  <select name="callingCode" autoComplete="tel-country-code" required defaultValue="+66">
-                    {CALLING_CODES.map((entry) => (
-                      <option key={entry.value} value={entry.value}>
-                        {entry.value} {language === "th" ? entry.th : entry.en}
+                  <select value={callingCountry} onChange={(event) => setCallingCountry(event.target.value)} required>
+                    {countries.map((entry) => (
+                      <option key={entry.code} value={entry.code}>
+                        {entry.callingCode} {entry[language]}
                       </option>
                     ))}
                   </select>
+                  <input type="hidden" name="callingCode" value={callingCode} />
                 </label>
                 <label className="mobile-national">
                   {t.mobileNational}
@@ -230,7 +244,7 @@ export function CampaignPage() {
           <p>{t.claimSub}</p>
         </div>
         <form className="claim-form" onSubmit={onSubmitClaim}>
-          <label>{t.participantId}<input name="participantId" required defaultValue={registration?.participantId || ""} placeholder="WIM-69-XXXXXX" /></label>
+          <label>{t.participantId}<input name="participantId" required defaultValue={registration?.participantId || ""} placeholder="AA01" /></label>
           <label>{t.merchant}<input name="merchant" required maxLength={120} /></label>
           <label>{t.receiptNo}<input name="receiptNo" required maxLength={80} /></label>
           <label>{t.purchaseDate}<input name="purchaseDate" type="date" required /></label>
@@ -249,7 +263,7 @@ export function CampaignPage() {
         </div>
         <form className="status-form" onSubmit={checkStatus}>
           <label className="sr-only" htmlFor="status-id">{t.participantId}</label>
-          <input id="status-id" name="participantId" required placeholder="WIM-69-XXXXXX" defaultValue={registration?.participantId || ""} />
+          <input id="status-id" name="participantId" required placeholder="AA01" defaultValue={registration?.participantId || ""} />
           <button className="button button-amber" disabled={busy === "status"}>{busy === "status" ? "…" : t.check}</button>
         </form>
         {status && <div className="status-results" role="status">

@@ -109,7 +109,7 @@
       "refersTo": "input-field",
       "description": "Mist field with line border; sky focus.",
       "html": "<label class=\"ds-field\">อีเมล<input class=\"ds-input\" type=\"email\" placeholder=\"name@example.com\" /></label>",
-      "css": ".ds-field { display: grid; gap: 8px; font-weight: 800; font-size: 14px; color: #102552; font-family: Prompt, Tahoma, Arial, sans-serif; } .ds-input { min-height: 52px; width: 100%; border: 1px solid rgba(16,37,82,.18); border-radius: 9px; background: #eff7ff; color: #102552; padding: 0 15px; font-weight: 500; font: inherit; } .ds-input:focus { border-color: #7fcdff; outline: 3px solid #7fcdff; outline-offset: 0; } .ds-input::placeholder { color: rgba(16,37,82,.45); }"
+      "css": ".ds-field { display: grid; gap: 8px; font-weight: 800; font-size: 14px; color: #102552; font-family: Kanit, Tahoma, Arial, sans-serif; } .ds-input { min-height: 52px; width: 100%; border: 1px solid rgba(16,37,82,.18); border-radius: 9px; background: #eff7ff; color: #102552; padding: 0 15px; font-weight: 500; font: inherit; } .ds-input:focus { border-color: #7fcdff; outline: 3px solid #7fcdff; outline-offset: 0; } .ds-input::placeholder { color: rgba(16,37,82,.45); }"
     },
     {
       "name": "Form Card",
@@ -117,7 +117,7 @@
       "refersTo": "form-card",
       "description": "Lifted mist registration panel on navy.",
       "html": "<div class=\"ds-form-card\"><strong>ลงทะเบียนรับ Digital Participant ID</strong><p>ใช้เวลาประมาณ 1 นาที</p></div>",
-      "css": ".ds-form-card { background: #eff7ff; color: #102552; padding: 32px; border-radius: 22px; box-shadow: 0 28px 70px rgba(0,0,0,.26); font-family: Prompt, Tahoma, Arial, sans-serif; } .ds-form-card strong { display: block; font-size: 22px; font-weight: 600; margin-bottom: 8px; } .ds-form-card p { margin: 0; color: rgba(16,37,82,.68); line-height: 1.75; font-size: 17px; }"
+      "css": ".ds-form-card { background: #eff7ff; color: #102552; padding: 32px; border-radius: 22px; box-shadow: 0 28px 70px rgba(0,0,0,.26); font-family: Kanit, Tahoma, Arial, sans-serif; } .ds-form-card strong { display: block; font-size: 22px; font-weight: 600; margin-bottom: 8px; } .ds-form-card p { margin: 0; color: rgba(16,37,82,.68); line-height: 1.75; font-size: 17px; }"
     },
     {
       "name": "Language Pill",
@@ -125,7 +125,7 @@
       "refersTo": "language-pill",
       "description": "TH/EN toggle in sticky header.",
       "html": "<button class=\"ds-lang\" type=\"button\">EN</button>",
-      "css": ".ds-lang { color: #eff7ff; border: 1px solid rgba(239,247,255,.32); background: transparent; border-radius: 999px; padding: 8px 13px; cursor: pointer; font-family: Avenir Next, Montserrat, Arial, sans-serif; font-size: 13px; font-weight: 700; } .ds-lang:hover { border-color: rgba(239,247,255,.7); } .ds-lang:focus-visible { outline: 3px solid #7fcdff; outline-offset: 3px; }"
+      "css": ".ds-lang { color: #eff7ff; border: 1px solid rgba(239,247,255,.32); background: transparent; border-radius: 999px; padding: 8px 13px; cursor: pointer; font-family: Kanit, Tahoma, Arial, sans-serif; font-size: 13px; font-weight: 700; } .ds-lang:hover { border-color: rgba(239,247,255,.7); } .ds-lang:focus-visible { outline: 3px solid #7fcdff; outline-offset: 3px; }"
     },
     {
       "name": "Site Header",
@@ -133,7 +133,7 @@
       "refersTo": null,
       "description": "Sticky navy header with brand lockup and sky rules link.",
       "html": "<header class=\"ds-header\"><div class=\"ds-brand\"><span class=\"ds-brand-aot\">AOT Suvarnabhumi</span><span class=\"ds-divider\"></span><span class=\"ds-brand-mark\">20</span></div><nav class=\"ds-nav\"><a href=\"#how\">วิธีร่วมกิจกรรม</a><a href=\"#rules\">กติกาและเงื่อนไข</a></nav><a class=\"ds-rules\" href=\"#rules\">กติกาและเงื่อนไข</a></header>",
-      "css": ".ds-header { height: 74px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: rgba(16,37,82,.98); color: #eff7ff; border-bottom: 1px solid rgba(127,205,255,.28); backdrop-filter: blur(12px); font-family: Prompt, Tahoma, Arial, sans-serif; } .ds-brand { display: flex; align-items: center; gap: 16px; font-weight: 700; } .ds-brand-aot { font-size: 14px; letter-spacing: .02em; } .ds-divider { width: 1px; height: 28px; background: rgba(127,205,255,.34); } .ds-brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #7fcdff; border-radius: 8px; color: #bc9c6a; font-family: Avenir Next, Montserrat, Arial, sans-serif; font-size: 12px; font-weight: 800; } .ds-nav { display: flex; gap: 24px; font-size: 14px; } .ds-nav a { color: rgba(239,247,255,.76); text-decoration: none; } .ds-nav a:hover { color: #eff7ff; } .ds-rules { border-bottom: 1px solid #bc9c6a; color: #7fcdff; font-size: 13px; font-weight: 700; text-decoration: none; }"
+      "css": ".ds-header { height: 74px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: rgba(16,37,82,.98); color: #eff7ff; border-bottom: 1px solid rgba(127,205,255,.28); backdrop-filter: blur(12px); font-family: Kanit, Tahoma, Arial, sans-serif; } .ds-brand { display: flex; align-items: center; gap: 16px; font-weight: 700; } .ds-brand-aot { font-size: 14px; letter-spacing: .02em; } .ds-divider { width: 1px; height: 28px; background: rgba(127,205,255,.34); } .ds-brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #7fcdff; border-radius: 8px; color: #bc9c6a; font-family: Kanit, Tahoma, Arial, sans-serif; font-size: 12px; font-weight: 800; } .ds-nav { display: flex; gap: 24px; font-size: 14px; } .ds-nav a { color: rgba(239,247,255,.76); text-decoration: none; } .ds-nav a:hover { color: #eff7ff; } .ds-rules { border-bottom: 1px solid #bc9c6a; color: #7fcdff; font-size: 13px; font-weight: 700; text-decoration: none; }"
     },
     {
       "name": "Section Kicker",
@@ -141,7 +141,7 @@
       "refersTo": null,
       "description": "Sky uppercase label — campaign kicker system.",
       "html": "<p class=\"ds-kicker\">THE WONDER IN MOTION · AOT CO-MARKETING 2569</p>",
-      "css": ".ds-kicker { margin: 0; color: #7fcdff; font-family: Avenir Next, Montserrat, Arial, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }"
+      "css": ".ds-kicker { margin: 0; color: #7fcdff; font-family: Kanit, Tahoma, Arial, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }"
     },
     {
       "name": "Success Panel",
@@ -149,7 +149,7 @@
       "refersTo": null,
       "description": "Sky-tint success after registration with tracked Participant ID.",
       "html": "<div class=\"ds-success\"><span>ลงทะเบียนสำเร็จ</span><strong>AOT-WM-000123</strong><small>โปรดบันทึกหมายเลขนี้ไว้เพื่อส่งใบเสร็จและตรวจสอบสถานะ</small></div>",
-      "css": ".ds-success { background: rgba(127,205,255,.16); border: 1px solid rgba(127,205,255,.55); color: #102552; border-radius: 10px; padding: 16px; display: grid; gap: 4px; font-family: Prompt, Tahoma, Arial, sans-serif; } .ds-success span { font-weight: 700; font-size: 14px; } .ds-success strong { font-size: 24px; letter-spacing: .08em; font-family: Avenir Next, Montserrat, Arial, sans-serif; } .ds-success small { color: rgba(16,37,82,.68); }"
+      "css": ".ds-success { background: rgba(127,205,255,.16); border: 1px solid rgba(127,205,255,.55); color: #102552; border-radius: 10px; padding: 16px; display: grid; gap: 4px; font-family: Kanit, Tahoma, Arial, sans-serif; } .ds-success span { font-weight: 700; font-size: 14px; } .ds-success strong { font-size: 24px; letter-spacing: .08em; font-family: Kanit, Tahoma, Arial, sans-serif; } .ds-success small { color: rgba(16,37,82,.68); }"
     }
   ],
   "narrative": {
@@ -158,14 +158,14 @@
     "keyCharacteristics": [
       "Full-bleed hero with brand lockup first; forms never compete in the first viewport",
       "Committed navy + full palette (sky signal, anniversary gold) used with clear roles",
-      "Bilingual type: Prompt for Thai body, Montserrat / Avenir Next for English display and labels",
+      "One typeface: Kanit everywhere; Chinese falls back to the device font",
       "Hybrid elevation: flat tonal sections by default; shadows only on interactive surfaces",
       "Confident, tactile CTAs (gold fill, slight lift on hover)"
     ],
     "rules": [
       { "name": "The Gold Rarity Rule", "body": "Anniversary gold appears on CTAs, prize callouts, and selected states—never as a large background wash.", "section": "colors" },
       { "name": "The Cool Mist Rule", "body": "Light backgrounds stay in the cool navy/sky family (#eff7ff). Warm cream, sand, or parchment body backgrounds are forbidden.", "section": "colors" },
-      { "name": "The Language Stack Rule", "body": "Thai surfaces default to Prompt; English display/labels use Montserrat / Avenir Next. Do not swap stacks for variety.", "section": "typography" },
+      { "name": "The One Typeface Rule", "body": "Every language uses the same Kanit stack; hierarchy comes from size and weight.", "section": "typography" },
       { "name": "The Display Restraint Rule", "body": "Display scale is hero-only. Section headlines use the headline clamp—never promote every H2 to display size.", "section": "typography" },
       { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest. Shadows respond to interaction affordance (form, CTA, toast)—never pair a 1px border with a wide soft shadow on the same decorative card.", "section": "elevation" }
     ],
@@ -174,7 +174,7 @@
       "Do keep gold on CTAs and prize moments (The Gold Rarity Rule).",
       "Do alternate navy-drenched and mist sections so participation zones feel like distinct rooms.",
       "Do use sky for focus, kickers, and wayfinding accents—not as a large wash.",
-      "Do honor bilingual stacks (Prompt ↔ Montserrat) and prefers-reduced-motion.",
+      "Do use the single Kanit stack for every language and honor prefers-reduced-motion.",
       "Do use cards only as interaction containers (forms); prefer bordered grids for steps and status metrics."
     ],
     "donts": [

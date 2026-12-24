@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Montserrat, Prompt } from "next/font/google";
+import { Kanit } from "next/font/google";
 import "@/styles/globals.css";
 
-const prompt = Prompt({
-  variable: "--font-prompt",
+const kanit = Kanit({
+  variable: "--font-kanit",
   subsets: ["thai", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -35,8 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="th">
-      <body className={`${prompt.variable} ${montserrat.variable}`}>{children}</body>
+    <html lang="th" className={kanit.variable}>
+      <body>{children}</body>
     </html>
   );
 }

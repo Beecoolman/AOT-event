@@ -17,7 +17,12 @@ export function useAdminSWR<T>(url: string | null, map?: (json: unknown) => T): 
   const [loading, setLoading] = useState(Boolean(url));
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
   const mapRef = useRef(map);
-  mapRef.current = map;
+  const latestUrl = useRef(url);
+
+  useEffect(() => {
+    mapRef.current = map;
+    latestUrl.current = url;
+  });
 
   const reload = useCallback(async () => {
     if (!url) return;
@@ -28,14 +33,17 @@ export function useAdminSWR<T>(url: string | null, map?: (json: unknown) => T): 
         return;
       }
       const json = await response.json();
+      // A slower response for an earlier query must not replace the current one.
+      if (latestUrl.current !== url) return;
       if (!response.ok) throw new Error(json.error || "โหลดข้อมูลไม่สำเร็จ");
       setData(mapRef.current ? mapRef.current(json) : (json as T));
       setError("");
       setUpdatedAt(new Date());
     } catch (reason) {
+      if (latestUrl.current !== url) return;
       setError(reason instanceof Error ? reason.message : "โหลดข้อมูลไม่สำเร็จ");
     } finally {
-      setLoading(false);
+      if (latestUrl.current === url) setLoading(false);
     }
   }, [url]);
 

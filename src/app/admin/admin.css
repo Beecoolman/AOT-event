@@ -33,7 +33,7 @@
   min-height: 100vh;
   background: var(--admin-bg);
   color: var(--admin-ink);
-  font-family: "Prompt", Tahoma, Arial, sans-serif;
+  font-family: var(--font-kanit), "Kanit", Tahoma, Arial, sans-serif;
   font-size: 0.875rem;
   line-height: 1.45;
 }
@@ -742,6 +742,35 @@ input[type="search"].admin-ctl__field::-webkit-search-cancel-button {
     margin-left: 0;
     width: 100%;
   }
+}
+
+.admin-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  padding: 14px;
+  border: 1px solid var(--admin-line-strong);
+  border-bottom: 0;
+  background: var(--admin-surface);
+  font-size: 1rem;
+}
+
+.admin-contact__id {
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+}
+
+.admin-contact a {
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.admin-toolbar ~ .admin-contact + .admin-table-wrap {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 .admin-table-wrap {

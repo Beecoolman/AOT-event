@@ -56,7 +56,7 @@ Locally, receipts go to `./.data/receipts/` (or `RECEIPT_STORAGE_DIR`).
 - `src/services/` — register / claim / status / review orchestration
 - `src/components/` — UI (campaign + admin)
 - `src/lib/` — client helpers (non-domain)
-- `src/i18n/` — th/en copy
+- `src/i18n/` — th/en/zh copy
 - `src/styles/` — global styles
 - `prisma/` — PostgreSQL schema, migrations and seed
 
