@@ -1,11 +1,11 @@
 import { parseRegistrationInput, type RegistrationInput } from "../domain/campaign.ts";
-import type { Participant } from "../domain/types.ts";
+import type { Participant, RegistrationErrorCode } from "../domain/types.ts";
 import { isUniqueConstraintError } from "../repositories/prisma-errors.ts";
 import type { ParticipantRepository } from "../repositories/types.ts";
 
 export type RegisterParticipantResult =
   | { ok: true; participant: Participant; message: string }
-  | { ok: false; error: string; status: number };
+  | { ok: false; error: string; code?: RegistrationErrorCode; status: number };
 
 export async function registerParticipant(
   input: RegistrationInput,
@@ -19,6 +19,7 @@ export async function registerParticipant(
     return {
       ok: false,
       error: "This email is already registered for the campaign.",
+      code: "emailTaken",
       status: 409,
     };
   }
@@ -28,6 +29,7 @@ export async function registerParticipant(
     return {
       ok: false,
       error: "This mobile number is already registered for the campaign.",
+      code: "mobileTaken",
       status: 409,
     };
   }
@@ -50,6 +52,7 @@ export async function registerParticipant(
       return {
         ok: false,
         error: "This email or mobile is already registered for the campaign.",
+        code: "contactTaken",
         status: 409,
       };
     }

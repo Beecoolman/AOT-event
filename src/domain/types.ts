@@ -142,9 +142,19 @@ export type ClaimDraft = {
   rejectionReason: null;
 };
 
+/** Lets the campaign page show the error in the visitor's language. */
+export type RegistrationErrorCode =
+  | "incomplete"
+  | "invalidMobile"
+  | "emailTaken"
+  | "mobileTaken"
+  | "contactTaken"
+  | "unavailable";
+
 export type DomainError = {
   ok: false;
   error: string;
+  code?: RegistrationErrorCode;
   status: number;
 };
 

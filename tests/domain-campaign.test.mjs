@@ -43,6 +43,7 @@ test("parseRegistrationInput rejects incomplete registration", () => {
   assert.equal(result.ok, false);
   if (result.ok) return;
   assert.equal(result.status, 400);
+  assert.equal(result.code, "incomplete");
 });
 
 test("parseRegistrationInput strips trunk zero and rejects short national numbers", () => {
@@ -71,6 +72,7 @@ test("parseRegistrationInput strips trunk zero and rejects short national number
     consent: "accepted",
   });
   assert.equal(tooShort.ok, false);
+  assert.equal(tooShort.code, "invalidMobile");
 });
 
 test("parseClaimInput builds a pending claim draft with Receipt Identity fields", () => {

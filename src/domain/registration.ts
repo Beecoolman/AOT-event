@@ -21,12 +21,16 @@ export function parseRegistrationInput(input: RegistrationInput): DomainResult<R
   const country = text(input.country, 80);
   const language = toLanguage(input.language);
 
-  if (!firstName || !lastName || !email.includes("@") || !mobile || !country || input.consent !== "accepted") {
+  if (!firstName || !lastName || !email.includes("@") || !country || input.consent !== "accepted") {
     return {
       ok: false,
       error: "Please complete all required fields and accept the terms.",
+      code: "incomplete",
       status: 400,
     };
+  }
+  if (!mobile) {
+    return { ok: false, error: "Please enter a valid mobile number.", code: "invalidMobile", status: 400 };
   }
 
   return {

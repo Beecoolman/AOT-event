@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { countriesFor } from "@/domain/countries";
+import type { RegistrationErrorCode } from "@/domain/types";
 import { campaignCopy, LANGUAGES, type Language } from "@/i18n/campaign";
 import { CampaignRules } from "./CampaignRules";
 import { prepareReceipt } from "@/lib/prepare-receipt";
@@ -54,11 +55,15 @@ export function CampaignPage() {
         body: JSON.stringify({ ...body, language }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Registration failed");
+      if (!response.ok) {
+        const code = data.code as RegistrationErrorCode | undefined;
+        setError((code && t.registerErrors[code]) || t.registerErrors.unavailable);
+        return;
+      }
       setRegistration(data);
       window.setTimeout(() => document.getElementById("claim")?.scrollIntoView({ behavior: "smooth" }), 150);
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Please try again");
+    } catch {
+      setError(t.registerErrors.unavailable);
     } finally {
       setBusy(null);
     }
@@ -121,7 +126,7 @@ export function CampaignPage() {
         </nav>
         <div className="header-actions">
           <a className="header-rules-link" href="#rules">{t.navRulesShort}</a>
-          <select className="language" value={language} onChange={(event) => setLanguage(event.target.value as Language)} aria-label="Language / ภาษา / 语言">
+          <select className="language" value={language} onChange={(event) => { setLanguage(event.target.value as Language); setError(""); }} aria-label="Language / ภาษา / 语言">
             {LANGUAGES.map((entry) => <option key={entry.code} value={entry.code}>{entry.label}</option>)}
           </select>
           <a className="button button-small" href="#register">{t.register}</a>

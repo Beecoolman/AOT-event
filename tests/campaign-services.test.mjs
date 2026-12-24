@@ -160,6 +160,7 @@ test("registerParticipant persists a Participant and rejects duplicate email", a
   assert.equal(duplicate.ok, false);
   if (duplicate.ok) return;
   assert.equal(duplicate.status, 409);
+  assert.equal(duplicate.code, "emailTaken");
 });
 
 test("registerParticipant rejects duplicate E.164 mobile", async () => {
@@ -196,7 +197,7 @@ test("registerParticipant rejects duplicate E.164 mobile", async () => {
   assert.equal(duplicate.ok, false);
   if (duplicate.ok) return;
   assert.equal(duplicate.status, 409);
-  assert.match(duplicate.error, /mobile/i);
+  assert.equal(duplicate.code, "mobileTaken");
 });
 
 test("submitClaim uploads receipt bytes and blocks duplicate Receipt Identity", async () => {

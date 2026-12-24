@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     );
 
     if (!result.ok) {
-      return Response.json({ error: result.error }, { status: result.status });
+      return Response.json({ error: result.error, code: result.code }, { status: result.status });
     }
 
     return Response.json(
@@ -40,6 +40,6 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     console.error("registration error", error);
-    return Response.json({ error: "Registration is temporarily unavailable." }, { status: 500 });
+    return Response.json({ error: "Registration is temporarily unavailable.", code: "unavailable" }, { status: 500 });
   }
 }

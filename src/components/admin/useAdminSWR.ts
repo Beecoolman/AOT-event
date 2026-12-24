@@ -14,7 +14,7 @@ type SWRState<T> = {
 export function useAdminSWR<T>(url: string | null, map?: (json: unknown) => T): SWRState<T> {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(Boolean(url));
+  const [settledUrl, setSettledUrl] = useState<string | null>(null);
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
   const mapRef = useRef(map);
   const latestUrl = useRef(url);
@@ -43,14 +43,13 @@ export function useAdminSWR<T>(url: string | null, map?: (json: unknown) => T): 
       if (latestUrl.current !== url) return;
       setError(reason instanceof Error ? reason.message : "โหลดข้อมูลไม่สำเร็จ");
     } finally {
-      if (latestUrl.current === url) setLoading(false);
+      if (latestUrl.current === url) setSettledUrl(url);
     }
   }, [url]);
 
   useEffect(() => {
-    setLoading(Boolean(url));
     void reload();
-  }, [reload, url]);
+  }, [reload]);
 
   useEffect(() => {
     if (!url) return;
@@ -69,6 +68,7 @@ export function useAdminSWR<T>(url: string | null, map?: (json: unknown) => T): 
     };
   }, [reload, url]);
 
+  const loading = Boolean(url) && settledUrl !== url;
   return { data, error, loading, updatedAt, reload };
 }
 
