@@ -211,6 +211,36 @@ footer { min-height: 140px; background: var(--navy-deep); color: var(--white); p
   nav { display: none; }
 }
 
+@media (min-width: 1051px) {
+  .section-heading, .section-heading.compact { max-width: 1040px; }
+  .section-heading h2, .registration-copy h2, .status-zone h2, .rules-masthead h2 { text-wrap: balance; }
+  .prize-band span, .upload small { font-size: 12px; }
+  .status-zone { align-items: center; }
+  .status-results { grid-template-columns: repeat(4, 1fr); }
+  .status-results div { align-content: start; }
+  .status-results div:nth-child(4) { border-right: 0; }
+  .status-results .status-list { grid-column: span 2; border-top: 1px solid rgba(239,247,255,.15); }
+}
+
+/* The full menu already has the rules link. */
+@media (min-width: 1221px) {
+  .header-rules-link { display: none; }
+}
+
+/* Small laptops: the three hero buttons stay on one row. */
+@media (min-width: 1221px) and (max-width: 1439px) {
+  .hero-actions { max-width: 38vw; gap: 10px; flex-wrap: nowrap; }
+  .hero-actions .button { padding: 0 16px; white-space: nowrap; }
+}
+
+/* Short laptop screens (1280x720, 1366x768): buttons, car and prize band fit the first screen. */
+@media (min-width: 1051px) and (max-height: 820px) {
+  .hero-content { padding-top: 32px; padding-bottom: 132px; }
+  .campaign-logo { width: clamp(150px, 27vh, 230px); margin: 10px 0 12px; }
+  .hero-intro { margin: 0; line-height: 1.65; }
+  .hero-actions { margin-top: 20px; }
+}
+
 @media (max-width: 900px), (max-width: 1050px) and (orientation: portrait) {
   /* Not enough width beside the copy: the car moves below it. A landscape tablet keeps it
      beside the copy, because below it the car would fall off the first screen. */
@@ -238,7 +268,7 @@ footer { min-height: 140px; background: var(--navy-deep); color: var(--white); p
   .error-toast button { top: 4px; right: 4px; width: 44px; height: 44px; }
 }
 
-@media (min-width: 901px) and (max-width: 1050px) and (orientation: landscape), (min-width: 1051px) and (max-width: 1366px) and (orientation: landscape) and (pointer: coarse) {
+@media (min-width: 901px) and (max-width: 1050px) and (orientation: landscape), (min-width: 1051px) and (max-width: 1220px) and (orientation: landscape) {
   .hero-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .hero-actions .button { padding: 0 12px; text-align: center; }
   .hero-actions .button-coral { grid-column: 1 / -1; }

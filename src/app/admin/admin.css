@@ -806,6 +806,7 @@ input[type="search"].admin-ctl__field::-webkit-search-cancel-button {
 
 .admin-table th {
   font-size: 0.75rem;
+  white-space: nowrap;
   font-weight: 700;
   color: var(--admin-muted);
   background: color-mix(in oklab, var(--admin-bg) 70%, white);
@@ -1055,6 +1056,10 @@ input[type="search"].admin-ctl__field::-webkit-search-cancel-button {
 .admin-form {
   display: grid;
   gap: 12px;
+}
+
+.admin-panel-body > .admin-form {
+  max-width: 420px;
 }
 
 .admin-dialog .admin-form {
