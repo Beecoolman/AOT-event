@@ -383,7 +383,7 @@ export function AdminAuditPage() {
                 <td data-label="ผู้ทำรายการ">{row.actorAdminUserId}</td>
                 <td data-label="action">{row.action}</td>
                 <td data-label="subject">
-                  {row.subjectType} {row.subjectId}
+                  {row.subjectType} <span className="admin-id">{row.subjectId}</span>
                 </td>
                 <td data-label="เหตุผล">{row.reason || "—"}</td>
               </tr>

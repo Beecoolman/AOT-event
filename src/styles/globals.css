@@ -211,18 +211,81 @@ footer { min-height: 140px; background: var(--navy-deep); color: var(--white); p
   nav { display: none; }
 }
 
-@media (max-width: 1050px) {
-  /* Not enough width beside the copy: the car moves below it. */
+@media (max-width: 900px), (max-width: 1050px) and (orientation: portrait) {
+  /* Not enough width beside the copy: the car moves below it. A landscape tablet keeps it
+     beside the copy, because below it the car would fall off the first screen. */
   .hero { align-items: flex-start; }
   .hero-content { width: 100%; padding-top: 48px; padding-bottom: calc(150px + min(48vw, 400px)); }
   .hero-intro, .hero-actions { max-width: 650px; }
   .hero-car { right: 50%; transform: translateX(50%); bottom: 124px; width: min(94vw, 820px); }
+}
+
+@media (max-width: 1050px) {
   .steps { grid-template-columns: 1fr 1fr; }
   .step:nth-child(2) { border-right: 0; }
   .step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .registration-zone { grid-template-columns: 1fr; }
   .registration-copy { position: static; }
   .claim-form { grid-template-columns: 1fr 1fr; }
+}
+
+/* Touch screens of any width, including tablets that get the desktop layout. */
+@media (pointer: coarse) {
+  input, select { font-size: 16px; } /* smaller text makes iOS zoom in on focus */
+  .header-rules-link { min-height: 44px; display: inline-flex; align-items: center; border-bottom: 0; font-size: 14px; }
+  .language, .button-small { min-height: 44px; }
+  .error-toast { padding-right: 56px; }
+  .error-toast button { top: 4px; right: 4px; width: 44px; height: 44px; }
+}
+
+@media (min-width: 901px) and (max-width: 1050px) and (orientation: landscape), (min-width: 1051px) and (max-width: 1366px) and (orientation: landscape) and (pointer: coarse) {
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-actions .button { padding: 0 12px; text-align: center; }
+  .hero-actions .button-coral { grid-column: 1 / -1; }
+}
+
+@media (min-width: 701px) and (max-width: 1050px) {
+  h2, h3, .footer-copy { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  input, select { font-size: 16px; }
+  .section, .registration-zone, .status-zone { padding-top: 72px; padding-bottom: 72px; }
+  .header-rules-link { min-height: 44px; display: inline-flex; align-items: center; border-bottom: 0; font-size: 14px; }
+  .language, .button-small { min-height: 44px; }
+  .prize-band span { font-size: 12px; }
+
+  .steps { margin-top: 36px; }
+  .step { min-height: 0; padding: 26px 24px; display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; align-content: start; }
+  .step-number { grid-row: 1 / span 3; }
+  .step > span { margin: 0; }
+  .step h3 { margin: 4px 0 6px; }
+  .step p { font-size: 15px; }
+
+  .rules-masthead { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: -72px; padding-top: 56px; padding-bottom: 56px; }
+  .rule-highlights { margin: 36px 0; }
+  .rule-highlights div { min-height: 0; padding: 20px 16px; }
+  .rule-highlights strong { font-size: 17px; white-space: nowrap; }
+  .rule-accordion summary { min-height: 72px; padding: 16px 0; grid-template-columns: 36px 1fr 32px; gap: 12px; }
+  .rule-content { padding: 0 0 36px 48px; }
+  .rule-table-wrap table { min-width: 0; }
+  .rule-table-wrap th, .rule-table-wrap td { padding: 14px; text-wrap: balance; }
+  .rule-table-wrap td:nth-child(-n+2) { white-space: nowrap; }
+
+  .registration-zone { gap: 36px; }
+  .registration-copy .section-kicker { font-size: 12px; }
+  .trust-list { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .form-card { padding: 34px; }
+
+  .claim-form .button, .claim-form .success { grid-column: 1 / -1; }
+  .upload small { font-size: 13px; }
+  .status-results { grid-template-columns: repeat(4, 1fr); }
+  .status-results div { padding: 20px; align-content: start; }
+  .status-results div:nth-child(4) { border-right: 0; }
+  .status-results .status-list { grid-column: span 2; border-top: 1px solid rgba(239,247,255,.15); }
+  .footer-logos { gap: 20px; }
+  .footer-aot-logo { width: 176px; }
+  .footer-campaign-logo { width: 76px; height: 58px; }
+  .error-toast button { top: 4px; right: 4px; width: 44px; height: 44px; }
+  .error-toast { padding-right: 56px; }
 }
 
 /* Phone layout. Sections stack in normal flow, nothing scrolls sideways, fields use 16px text

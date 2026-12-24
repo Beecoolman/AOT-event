@@ -821,6 +821,10 @@ input[type="search"].admin-ctl__field::-webkit-search-cancel-button {
   border-bottom: 0;
 }
 
+.admin-id {
+  white-space: nowrap;
+}
+
 .admin-table tbody tr {
   cursor: pointer;
 }
@@ -1284,16 +1288,7 @@ input[type="search"].admin-ctl__field::-webkit-search-cancel-button {
 @media (max-width: 1279px) {
   .admin-app,
   .admin-shell-loading {
-    --admin-sidebar-w: 72px;
-  }
-  .admin-sidebar-brand,
-  .admin-nav-section {
-    display: none;
-  }
-  .admin-nav-link {
-    text-align: center;
-    font-size: 11px;
-    padding: 10px 6px;
+    --admin-sidebar-w: 192px;
   }
   .admin-metric-strip {
     grid-template-columns: 1fr 1fr;
@@ -1304,8 +1299,8 @@ input[type="search"].admin-ctl__field::-webkit-search-cancel-button {
   .admin-metric-cell:nth-child(-n + 2) {
     border-bottom: 1px solid var(--admin-line);
   }
-  .admin-detail-grid {
-    grid-template-columns: 1fr;
+  .admin-panel {
+    overflow: hidden;
   }
 }
 
@@ -1313,26 +1308,129 @@ input[type="search"].admin-ctl__field::-webkit-search-cancel-button {
   .admin-app,
   .admin-shell-loading {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
   .admin-sidebar {
-    position: static;
+    position: sticky;
+    top: 0;
+    z-index: 30;
     height: auto;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
   }
-  .admin-sidebar-brand {
-    display: block;
+  .admin-nav-section {
+    display: none;
   }
+}
+
+/* —— Tablet: touch-sized controls and no broken ids —— */
+@media (min-width: 720px) and (max-width: 1279px) {
+  .admin-shell {
+    --admin-control-h: 44px;
+  }
+
+  .admin-shell input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.admin-ctl__field),
+  .admin-shell select:not(.admin-ctl__field),
+  .admin-shell textarea,
+  .admin-ctl__field,
+  .admin-ctl--dates .admin-ctl__field {
+    font-size: 1rem; /* smaller text makes iOS zoom in on focus */
+  }
+
+  .admin-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .admin-topbar-logout {
+    min-height: 44px;
+  }
+
+  .admin-ctl--status {
+    width: 172px;
+  }
+
+  .admin-ctl--dates .admin-ctl__field {
+    width: 140px;
+  }
+
+  .admin-ctl--search-wide {
+    flex: 1 1 360px;
+    max-width: 420px;
+  }
+
+  .admin-btn,
+  .admin-table th,
+  .admin-table td[data-label] {
+    white-space: nowrap;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 8px;
+  }
+
+  .admin-table td:is([data-label="ชื่อ"], [data-label="SKU"], [data-label="ร้านค้า"], [data-label="อีเมล"], [data-label="ประเทศ"], [data-label="subject"], [data-label="เหตุผล"]) {
+    white-space: normal;
+  }
+
+  .admin-detail-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .admin-panel-body {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* —— Portrait tablet: brand and account share one row, the whole menu fits the next —— */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .admin-sidebar {
+    gap: 0;
+    padding: 4px 16px 8px;
+  }
+
+  .admin-sidebar-brand {
+    flex-basis: 100%;
+    padding: 0 8px;
+    line-height: 44px;
+  }
+
   .admin-nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
+    justify-content: space-between;
+    width: 100%;
   }
+
   .admin-nav-link {
-    text-align: left;
-    font-size: 0.8125rem;
-    padding: 9px 12px;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  .admin-topbar {
+    position: fixed;
+    top: 4px;
+    right: 0;
+    z-index: 31;
+    height: 44px;
+    border: 0;
+    background: transparent;
+  }
+
+  .admin-topbar-email {
+    color: rgba(239, 247, 255, 0.78);
+  }
+
+  .admin-topbar-logout,
+  .admin-topbar-logout:hover {
+    color: #fff;
+  }
+
+  .admin-role-chip {
+    border-color: rgba(239, 247, 255, 0.4);
   }
 }
 
