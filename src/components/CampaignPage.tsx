@@ -1,10 +1,11 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { CALLING_CODES, countriesFor } from "@/domain/countries";
 import type { RegistrationErrorCode } from "@/domain/types";
 import { campaignCopy, LANGUAGES, type Language } from "@/i18n/campaign";
 import { CampaignRules } from "./CampaignRules";
+import { RegisteredDialog } from "./RegisteredDialog";
 import { prepareReceipt } from "@/lib/prepare-receipt";
 
 type RegistrationResult = { participantId: string; message: string; emailSent: boolean };
@@ -26,6 +27,8 @@ type StatusResult = {
   }>;
 };
 
+const DEFAULT_CALLING_CODE = "+66";
+
 export function CampaignPage() {
   const [language, setLanguage] = useState<Language>("th");
   const [registration, setRegistration] = useState<RegistrationResult | null>(null);
@@ -34,7 +37,10 @@ export function CampaignPage() {
   const [busy, setBusy] = useState<"register" | "claim" | "status" | null>(null);
   const [error, setError] = useState("");
   const [country, setCountry] = useState("");
-  const [callingCode, setCallingCode] = useState("+66");
+  const [callingCode, setCallingCode] = useState(DEFAULT_CALLING_CODE);
+  /** Keys every form, so raising it clears whatever the last visitor typed. */
+  const [visitor, setVisitor] = useState(0);
+  const formTitle = useRef<HTMLHeadingElement>(null);
   const t = campaignCopy[language];
   const countries = countriesFor(language);
 
@@ -60,12 +66,23 @@ export function CampaignPage() {
         return;
       }
       setRegistration(data);
-      window.setTimeout(() => document.getElementById("claim")?.scrollIntoView({ behavior: "smooth" }), 150);
     } catch {
       setError(t.registerErrors.unavailable);
     } finally {
       setBusy(null);
     }
+  }
+
+  /** The screen may be shared at the venue: leave nothing of this visitor for the next one. */
+  function startNextVisitor() {
+    setRegistration(null);
+    setClaim(null);
+    setStatus(null);
+    setError("");
+    setCountry("");
+    setCallingCode(DEFAULT_CALLING_CODE);
+    setVisitor((current) => current + 1);
+    formTitle.current?.focus({ preventScroll: true });
   }
 
   async function onSubmitClaim(event: FormEvent<HTMLFormElement>) {
@@ -74,9 +91,6 @@ export function CampaignPage() {
     setError("");
     const form = event.currentTarget;
     const formData = new FormData(form);
-    if (registration?.participantId && !formData.get("participantId")) {
-      formData.set("participantId", registration.participantId);
-    }
     try {
       const receipt = formData.get("receipt");
       if (receipt instanceof File) formData.set("receipt", await prepareReceipt(receipt));
@@ -178,13 +192,13 @@ export function CampaignPage() {
       <section className="registration-zone" id="register">
         <div className="registration-copy">
           <p className="section-kicker">START YOUR WONDERFUL JOURNEY</p>
-          <h2>{t.formTitle}</h2>
+          <h2 ref={formTitle} tabIndex={-1}>{t.formTitle}</h2>
           <p>{t.formSub}</p>
           <div className="trust-list">
             {t.trust.map((item) => <span key={item}>● {item}</span>)}
           </div>
         </div>
-        <form className="form-card" onSubmit={submitRegistration}>
+        <form key={visitor} className="form-card" onSubmit={submitRegistration}>
           <div className="form-progress" aria-hidden="true"><b>1</b><span /><i>2</i><span /><i>3</i></div>
           <div className="form-grid">
             <label>{t.firstName}<input name="firstName" autoComplete="given-name" required maxLength={80} /></label>
@@ -237,7 +251,6 @@ export function CampaignPage() {
           </div>
           <label className="consent"><input name="consent" type="checkbox" value="accepted" required /><span>{t.accept}</span></label>
           <button className="button button-coral button-block" disabled={busy === "register"}>{busy === "register" ? "…" : t.submitRegister}</button>
-          {registration && <div className="success" role="status"><span>{t.registered}</span><strong>{registration.participantId}</strong><small>{t.saveId}</small>{registration.emailSent && <small>{t.emailSent}</small>}</div>}
         </form>
       </section>
 
@@ -247,8 +260,8 @@ export function CampaignPage() {
           <h2>{t.claimTitle}</h2>
           <p>{t.claimSub}</p>
         </div>
-        <form className="claim-form" onSubmit={onSubmitClaim}>
-          <label>{t.participantId}<input name="participantId" required defaultValue={registration?.participantId || ""} placeholder="AA01" /></label>
+        <form key={visitor} className="claim-form" onSubmit={onSubmitClaim}>
+          <label>{t.participantId}<input name="participantId" required placeholder="AA01" /></label>
           <label>{t.merchant}<input name="merchant" required maxLength={120} /></label>
           <label>{t.receiptNo}<input name="receiptNo" required maxLength={80} /></label>
           <label>{t.purchaseDate}<input name="purchaseDate" type="date" required /></label>
@@ -265,9 +278,9 @@ export function CampaignPage() {
           <h2>{t.statusTitle}</h2>
           <p>{t.statusSub}</p>
         </div>
-        <form className="status-form" onSubmit={checkStatus}>
+        <form key={visitor} className="status-form" onSubmit={checkStatus}>
           <label className="sr-only" htmlFor="status-id">{t.participantId}</label>
-          <input id="status-id" name="participantId" required placeholder="AA01" defaultValue={registration?.participantId || ""} />
+          <input id="status-id" name="participantId" required placeholder="AA01" />
           <button className="button button-amber" disabled={busy === "status"}>{busy === "status" ? "…" : t.check}</button>
         </form>
         {status && <div className="status-results" role="status">
@@ -306,6 +319,7 @@ export function CampaignPage() {
         </div>}
       </section>
 
+      {registration && <RegisteredDialog participantId={registration.participantId} emailSent={registration.emailSent} copy={t} onClose={startNextVisitor} />}
       {error && <div className="error-toast" role="alert"><button onClick={() => setError("")} aria-label="Close">×</button>{error}</div>}
       <footer>
         <div className="footer-logos">
