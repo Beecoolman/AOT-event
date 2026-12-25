@@ -197,11 +197,11 @@ input:focus, select:focus { border-color: var(--sky); outline-color: var(--sky);
 .rules-closing { margin-top: 36px; padding: 36px; display: grid; gap: 8px; text-align: center; background: var(--navy-deep); color: var(--white); border-radius: 18px; }
 .rules-closing strong { color: var(--gold-light); font-size: 23px; }
 .rules-closing span { font-family: var(--font-campaign); color: var(--sky-soft); font-size: 12px; letter-spacing: .12em; }
-footer { min-height: 140px; background: var(--navy-deep); color: var(--white); padding: 30px clamp(24px, 6vw, 96px); display: flex; justify-content: space-between; align-items: center; gap: 28px; border-top: 1px solid rgba(127,205,255,.24); }
+footer { min-height: 140px; background: var(--navy-deep); color: var(--white); padding: 30px clamp(24px, 6vw, 96px); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; text-align: center; border-top: 1px solid rgba(127,205,255,.24); }
 .footer-logos { display: flex; flex-shrink: 0; align-items: center; gap: 26px; }
 .footer-aot-logo { width: min(250px, 26vw); max-height: 54px; object-fit: contain; }
 .footer-campaign-logo { width: 100px; height: 76px; object-fit: contain; }
-.footer-copy { display: grid; gap: 6px; text-align: right; }
+.footer-copy { display: grid; gap: 6px; text-wrap: balance; }
 .footer-copy span { color: rgba(239,247,255,.62); }
 .error-toast { position: fixed; right: 24px; bottom: 24px; z-index: 50; max-width: 420px; background: #8d2f21; color: white; border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.3); padding: 16px 44px 16px 18px; }
 .error-toast button { position: absolute; right: 10px; top: 8px; border: 0; background: transparent; color: white; font-size: 24px; cursor: pointer; }
@@ -275,7 +275,7 @@ footer { min-height: 140px; background: var(--navy-deep); color: var(--white); p
 }
 
 @media (min-width: 701px) and (max-width: 1050px) {
-  h2, h3, .footer-copy { text-wrap: balance; }
+  h2, h3 { text-wrap: balance; }
   p, li { text-wrap: pretty; }
   input, select { font-size: 16px; }
   .section, .registration-zone, .status-zone { padding-top: 72px; padding-bottom: 72px; }
@@ -365,10 +365,10 @@ footer { min-height: 140px; background: var(--navy-deep); color: var(--white); p
   .step h3 { margin: 2px 0 4px; font-size: 18px; }
   .step p { font-size: 15px; }
 
-  .rules-masthead { grid-template-columns: 1fr; gap: 20px; margin: -56px -20px 0; padding: 40px 20px; }
-  .rules-masthead > img { width: 148px; }
+  .rules-masthead { grid-template-columns: 1fr; gap: 20px; margin: -56px -20px 0; padding: 40px 20px; justify-items: center; text-align: center; }
+  .rules-masthead > img { width: 172px; }
   .rules-masthead h2 { margin: 8px 0 12px; font-size: 28px; line-height: 1.3; letter-spacing: -.02em; }
-  .rules-masthead p:not(.section-kicker) { font-size: 16px; line-height: 1.65; }
+  .rules-masthead p:not(.section-kicker) { font-size: 16px; line-height: 1.65; text-wrap: balance; }
   .rule-highlights { grid-template-columns: 1fr 1fr; margin: 24px 0; border-radius: 14px; }
   .rule-highlights div { min-height: 0; padding: 16px; gap: 4px; align-content: start; }
   .rule-highlights div:nth-child(2) { border-right: 0; }
@@ -433,11 +433,11 @@ footer { min-height: 140px; background: var(--navy-deep); color: var(--white); p
   .status-results .status-list strong { font-size: 16px; }
   .status-results li { overflow-wrap: anywhere; }
 
-  footer { min-height: 0; padding: 28px 20px; flex-direction: column; align-items: flex-start; gap: 18px; }
+  footer { min-height: 0; padding: 28px 20px; }
   .footer-logos { gap: 18px; }
   .footer-aot-logo { width: 176px; }
   .footer-campaign-logo { width: 72px; height: 54px; }
-  .footer-copy { text-align: left; font-size: 14px; line-height: 1.5; text-wrap: balance; }
+  .footer-copy { font-size: 14px; line-height: 1.5; }
   .error-toast { left: 16px; right: 16px; bottom: 16px; max-width: none; padding: 14px 52px 14px 16px; line-height: 1.5; }
   .error-toast button { top: 4px; right: 4px; width: 44px; height: 44px; }
 }
